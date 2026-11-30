@@ -1,17 +1,28 @@
 // Gets the current board state
 
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 public class Board implements ChessBackend{
     private String[] whiteCaptures = new String[15];
     private String[] blackCaptures = new String[15];
 
-    // White Pieces
-    private ArrayList<Piece> whitePieces = new ArrayList<>();
+    // White Pieces, abbreviated
+    private ArrayList<Piece> wP = new ArrayList<>(Arrays.asList(new Piece[]{
+        new Pawn('w'), new Pawn('w'), new Pawn('w'), new Pawn('w'), 
+        new Pawn('w'), new Pawn('w'), new Pawn('w'), new Pawn('w'), 
+        new Rook('w'), new Knight('w'), new Bishop('w'), new Queen('w'), 
+        new King('w'), new Bishop('w'), new Knight('w'), new Rook('w')
+    }));
 
-    // Black pieces
-    private ArrayList<Piece> blackPieces = new ArrayList<>();
+    // Black pieces, abbreviated
+    private ArrayList<Piece> bP = new ArrayList<>(Arrays.asList(new Piece[]{
+        new Pawn('b'), new Pawn('b'), new Pawn('b'), new Pawn('b'), 
+        new Pawn('b'), new Pawn('b'), new Pawn('b'), new Pawn('b'), 
+        new Rook('b'), new Knight('b'), new Bishop('b'), new Queen('b'), 
+        new King('b'), new Bishop('b'), new Knight('b'), new Rook('b')
+    }));
 
     private String[][] notation = {
         {"8A", "8B", "8C", "8D", "8E", "8F", "8G", "8H"},
@@ -25,14 +36,14 @@ public class Board implements ChessBackend{
     };
 
     private Piece[][] piecesOnBoard = {
-        {null, null, null, null, null, null, null, null},
-        {bp1, bp2, bp3, bp4, bp5, bp6, bp7, bp8}, 
-        {null, null, null, null, null, null, null, null},
-        {null, null, null, null, null, null, null, null},
+        {bP.get(8), bP.get(9), bP.get(10), bP.get(11), bP.get(12), bP.get(13), bP.get(14), bP.get(15)},
+        {bP.get(0), bP.get(1), bP.get(2), bP.get(3), bP.get(4), bP.get(5), bP.get(6), bP.get(7)}, 
         {null, null, null, null, null, null, null, null},
         {null, null, null, null, null, null, null, null},
-        {wp1, wp2, wp3, wp4, wp5, wp6, wp7, wp8},
-        {null, null, null, null, null, null, null, null}
+        {null, null, null, null, null, null, null, null},
+        {null, null, null, null, null, null, null, null},
+        {wP.get(0), wP.get(1), wP.get(2), wP.get(3), wP.get(4), wP.get(5), wP.get(6), wP.get(7)},
+        {wP.get(8), wP.get(9), wP.get(10), wP.get(11), wP.get(12), wP.get(13), wP.get(14), wP.get(15)}
     };
 
     //gets game state of board 
