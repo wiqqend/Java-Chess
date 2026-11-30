@@ -2,30 +2,16 @@
 
 
 import java.util.List;
+import java.util.ArrayList;
 public class Board implements ChessBackend{
     private String[] whiteCaptures = new String[15];
     private String[] blackCaptures = new String[15];
 
     // White Pieces
-    Pawn wp1 = new Pawn('w');
-    Pawn wp2 = new Pawn('w');
-    Pawn wp3 = new Pawn('w');
-    Pawn wp4 = new Pawn('w');
-    Pawn wp5 = new Pawn('w');
-    Pawn wp6 = new Pawn('w');
-    Pawn wp7 = new Pawn('w');
-    Pawn wp8 = new Pawn('w');
-    
-    // Black pieces
-    Pawn bp1 = new Pawn('b');
-    Pawn bp2 = new Pawn('b');
-    Pawn bp3 = new Pawn('b');
-    Pawn bp4 = new Pawn('b');
-    Pawn bp5 = new Pawn('b');
-    Pawn bp6 = new Pawn('b');
-    Pawn bp7 = new Pawn('b');
-    Pawn bp8 = new Pawn('b');
+    private ArrayList<Piece> whitePieces = new ArrayList<>();
 
+    // Black pieces
+    private ArrayList<Piece> blackPieces = new ArrayList<>();
 
     private String[][] notation = {
         {"8A", "8B", "8C", "8D", "8E", "8F", "8G", "8H"},
