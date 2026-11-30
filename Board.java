@@ -108,12 +108,20 @@ public class Board implements ChessBackend{
 
     //Returns piece's unicode values
     public String getPieceUnicode(String piece){
-        if("wP".equals(piece)){
-            return "\u2659";
-        }else if ("bP".equals(piece)){
-            return "\u265F";
-        }else{
-            return "";
-        }
+        return switch(piece) {
+            case "wP" -> "\u2659";
+            case "wN" -> "\u2658";
+            case "wB" -> "\u2657";
+            case "wR" -> "\u2656";
+            case "wQ" -> "\u2655";
+            case "wK" -> "\u2654";
+            case "bP" -> "\u265F";
+            case "bN" -> "\u265E";
+            case "bB" -> "\u265D";
+            case "bR" -> "\u265C";
+            case "bQ" -> "\u265B";
+            case "bK" -> "\u265A";
+            default -> "";
+        };
     }
 }
