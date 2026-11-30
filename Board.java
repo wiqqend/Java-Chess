@@ -1,49 +1,28 @@
 // Gets the current board state
 
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 public class Board implements ChessBackend{
     private String[] whiteCaptures = new String[15];
     private String[] blackCaptures = new String[15];
 
-    // White Pieces
-    Pawn wp1 = new Pawn('w');
-    Pawn wp2 = new Pawn('w');
-    Pawn wp3 = new Pawn('w');
-    Pawn wp4 = new Pawn('w');
-    Pawn wp5 = new Pawn('w');
-    Pawn wp6 = new Pawn('w');
-    Pawn wp7 = new Pawn('w');
-    Pawn wp8 = new Pawn('w');
-    Rook wr1 = new Rook('w');
-    Rook wr2 = new Rook('w');
-    Bishop wb1 = new Bishop('w');
-    Bishop wb2 = new Bishop('w');
-    Knight wn1 = new Knight('w');
-    Knight wn2 = new Knight('w');
-    Queen wq1 = new Queen('w');
-    King wk = new King('w');
+    // White Pieces, abbreviated
+    private ArrayList<Piece> wP = new ArrayList<>(Arrays.asList(new Piece[]{
+        new Pawn('w'), new Pawn('w'), new Pawn('w'), new Pawn('w'), 
+        new Pawn('w'), new Pawn('w'), new Pawn('w'), new Pawn('w'), 
+        new Rook('w'), new Knight('w'), new Bishop('w'), new Queen('w'), 
+        new King('w'), new Bishop('w'), new Knight('w'), new Rook('w')
+    }));
 
-
-
-    
-    // Black pieces
-    Pawn bp1 = new Pawn('b');
-    Pawn bp2 = new Pawn('b');
-    Pawn bp3 = new Pawn('b');
-    Pawn bp4 = new Pawn('b');
-    Pawn bp5 = new Pawn('b');
-    Pawn bp6 = new Pawn('b');
-    Pawn bp7 = new Pawn('b');
-    Pawn bp8 = new Pawn('b');
-    Rook br1 = new Rook('b');
-    Rook br2 = new Rook('b');    
-    Bishop bb1 = new Bishop('b');
-    Bishop bb2 = new Bishop('b');
-    Knight bn1 = new Knight('b');
-    Knight bn2 = new Knight('b');
-    Queen bq1 = new Queen('b');
-    King bk = new King('b');
+    // Black pieces, abbreviated
+    private ArrayList<Piece> bP = new ArrayList<>(Arrays.asList(new Piece[]{
+        new Pawn('b'), new Pawn('b'), new Pawn('b'), new Pawn('b'), 
+        new Pawn('b'), new Pawn('b'), new Pawn('b'), new Pawn('b'), 
+        new Rook('b'), new Knight('b'), new Bishop('b'), new Queen('b'), 
+        new King('b'), new Bishop('b'), new Knight('b'), new Rook('b')
+    }));
 
     private String[][] notation = {
         {"8A", "8B", "8C", "8D", "8E", "8F", "8G", "8H"},
@@ -57,14 +36,14 @@ public class Board implements ChessBackend{
     };
 
     private Piece[][] piecesOnBoard = {
-        {br1, bn1, bb1, bq1, bk, bb2, bn2, br2},
-        {bp1, bp2, bp3, bp4, bp5, bp6, bp7, bp8}, 
+        {bP.get(8), bP.get(9), bP.get(10), bP.get(11), bP.get(12), bP.get(13), bP.get(14), bP.get(15)},
+        {bP.get(0), bP.get(1), bP.get(2), bP.get(3), bP.get(4), bP.get(5), bP.get(6), bP.get(7)}, 
         {null, null, null, null, null, null, null, null},
         {null, null, null, null, null, null, null, null},
         {null, null, null, null, null, null, null, null},
         {null, null, null, null, null, null, null, null},
-        {wp1, wp2, wp3, wp4, wp5, wp6, wp7, wp8},
-        {wr1, wn1, wb1, wq1, wk, wb2, wn2, wr2},
+        {wP.get(0), wP.get(1), wP.get(2), wP.get(3), wP.get(4), wP.get(5), wP.get(6), wP.get(7)},
+        {wP.get(8), wP.get(9), wP.get(10), wP.get(11), wP.get(12), wP.get(13), wP.get(14), wP.get(15)}
     };
 
     //gets game state of board 
