@@ -22,7 +22,7 @@ public abstract class Piece {
         }
     }
     public char getColor() {
-        return color;
+        return Character.toLowerCase(color);
     }
 
     public boolean isWhite() {

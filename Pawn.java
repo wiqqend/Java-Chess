@@ -4,10 +4,12 @@ public class Pawn extends Piece {
     public Pawn(char color) { 
         super(color); 
     }
-    @Override 
+
+    @Override
     public char getType() {
         return 'P';
     }
+    
     @Override 
     public List<int[]> getMoves(Board board, int row, int col) {
         return null;
@@ -15,5 +17,6 @@ public class Pawn extends Piece {
     @Override 
     public List<int[]> getAttacks(Board board, int row, int col) {
         return null;
-    }
+    } 
+    
 }

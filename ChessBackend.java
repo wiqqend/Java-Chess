@@ -1,8 +1,8 @@
 import java.util.List;
 
 public interface ChessBackend {
-    String getPieceAt(int row, int col);
-    List<int[]> getLegalMoves(int row, int col);
+    Piece getPieceAt(int row, int col);
+    boolean hasLegalMoves(char color);
     boolean makeMove(int fromRow, int fromCol, int toRow, int toCol, char promotion);
     boolean isWhiteTurn();
     boolean isCheck();
@@ -12,5 +12,4 @@ public interface ChessBackend {
     boolean undo();
     List<String> getMoveHistory();
     List<String> getCapturedPieces(boolean byWhite);
-    int[] getLastMove();
 }
