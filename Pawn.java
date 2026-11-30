@@ -7,9 +7,11 @@ public class Pawn extends Piece {
     public char getType() {
         return 'P';
     }
+    @Override 
     public List<int[]> getMoves(Board board, int row, int col) {
     
     }
+    @Override 
     public List<int[]> getAttacks(Board board, int row, int col) {
     
     }
