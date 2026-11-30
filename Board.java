@@ -56,8 +56,8 @@ public class Board implements ChessBackend{
     }
     
     @Override
-    public List<int[]> getLegalMoves(int row, int col){
-        return null;
+    public boolean hasLegalMoves(char color){
+        return false;
     }
 
     @Override
