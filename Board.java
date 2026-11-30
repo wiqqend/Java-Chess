@@ -15,6 +15,17 @@ public class Board implements ChessBackend{
     Pawn wp6 = new Pawn('w');
     Pawn wp7 = new Pawn('w');
     Pawn wp8 = new Pawn('w');
+    Rook wr1 = new Rook('w');
+    Rook wr2 = new Rook('w');
+    Bishop wb1 = new Bishop('w');
+    Bishop wb2 = new Bishop('w');
+    Knight wn1 = new Knight('w');
+    Knight wn2 = new Knight('w');
+    Queen wq1 = new Queen('w');
+    King wk = new King('w');
+
+
+
     
     // Black pieces
     Pawn bp1 = new Pawn('b');
@@ -25,7 +36,14 @@ public class Board implements ChessBackend{
     Pawn bp6 = new Pawn('b');
     Pawn bp7 = new Pawn('b');
     Pawn bp8 = new Pawn('b');
-
+    Rook br1 = new Rook('b');
+    Rook br2 = new Rook('b');    
+    Bishop bb1 = new Bishop('b');
+    Bishop bb2 = new Bishop('b');
+    Knight bn1 = new Knight('b');
+    Knight bn2 = new Knight('b');
+    Queen bq1 = new Queen('b');
+    King bk = new King('b');
 
     private String[][] notation = {
         {"8A", "8B", "8C", "8D", "8E", "8F", "8G", "8H"},
@@ -39,14 +57,14 @@ public class Board implements ChessBackend{
     };
 
     private Piece[][] piecesOnBoard = {
-        {null, null, null, null, null, null, null, null},
+        {br1, bn1, bb1, bq1, bk, bb2, bn2, br2},
         {bp1, bp2, bp3, bp4, bp5, bp6, bp7, bp8}, 
         {null, null, null, null, null, null, null, null},
         {null, null, null, null, null, null, null, null},
         {null, null, null, null, null, null, null, null},
         {null, null, null, null, null, null, null, null},
         {wp1, wp2, wp3, wp4, wp5, wp6, wp7, wp8},
-        {null, null, null, null, null, null, null, null}
+        {wr1, wn1, wb1, wq1, wk, wb2, wn2, wr2},
     };
 
     //gets game state of board 
