@@ -9,6 +9,7 @@ public class BoardPanel extends JPanel {
 
     public Board board = new Board();
     
+    // the syntax for paintComponent and different Graphics methods were provided by Claude
     @Override
     protected void paintComponent(Graphics g){
         super.paintComponent(g);
