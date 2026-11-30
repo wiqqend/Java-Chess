@@ -17,7 +17,7 @@ public class BoardPanel extends JPanel {
 
         for (int i = 0; i < 8; i++){
             for(int j = 0; j < 8; j++){
-                String pieceOnCurrSquare = "";
+                Piece pieceOnCurrSquare = null;
                 
                 if((i + j) % 2 == 0){
                     g.setColor(LIGHT);
@@ -28,10 +28,10 @@ public class BoardPanel extends JPanel {
                 g.fillRect(j * squareSize, i * squareSize, squareSize, squareSize);
                 
                 pieceOnCurrSquare = board.getPieceAt(i, j);
-                if(pieceOnCurrSquare != ""){
+                if(pieceOnCurrSquare != null){
                     g.setFont(new Font("segoe UI Symbol", Font.PLAIN, (int)(squareSize * .75)));
                     g.setColor(Color.BLACK);
-                    g.drawString(board.getPieceUnicode(pieceOnCurrSquare), (j * squareSize) + 5, (i * squareSize) + 5);
+                    g.drawString(board.getPieceUnicode("" + pieceOnCurrSquare.getColor() + pieceOnCurrSquare.getType()), (j * squareSize) + (int)(squareSize * 0.15), (i * squareSize)+(int)(squareSize * 0.8));
                 }
             }
         }
