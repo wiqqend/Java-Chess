@@ -1,0 +1,49 @@
+*italic
+_underline
+
+*Piece
+------
+_#final NESW: int[][] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}
+_#final DIAG: int[][] = {{1, 1}, {1, -1}, {-1, 1}, {-1, -1}}
+#final color: char
+#hasMoved: boolean
+------
+#Piece(color: char): Piece
+_+create(color: char, type: char): Piece
++getColor(): char
++isWhite(): boolean
++hasMoved(): boolean
++setMoved(): void
+*+getType(): char
++getCode(): String
+*+getMoves(board: Board, row: int, col: int): List<int[]>
++getAttacks(board: Board, row: int, col: int): List<int[]>
++copy(): Piece
+
+
+<interface> ChessBackend
+------
+getPieceAt(row: int, col: int): String
+hasLegalMoves(color: char): boolean
+makeMove(fromrow: int, fromCol: int, toRow: int, toCol: int, promotion: char): boolean
+isWhiteTurn(): boolean
+isCheck(): boolean
+isCheckmate(): boolean
+isStalemate(): boolean
+newGame(): void
+undo(): boolean
+getMoveHistory(): List<String>
+getCapturedPieces(byWhite: boolean): List<String>
+
+
+Board implements ChessBackend
+------
+-whiteCaptures: String[]
+-blackCaptures: String[]
+-notation: String[][]
+-piecesOnBoard: Piece[][]
+------
++getPieceUnicode(piece: Piece): String
+
+
+GUI stuff
