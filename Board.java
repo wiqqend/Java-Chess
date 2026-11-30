@@ -6,6 +6,27 @@ public class Board implements ChessBackend{
     private String[] whiteCaptures = new String[15];
     private String[] blackCaptures = new String[15];
 
+    // White Pieces
+    Pawn wp1 = new Pawn('w');
+    Pawn wp2 = new Pawn('w');
+    Pawn wp3 = new Pawn('w');
+    Pawn wp4 = new Pawn('w');
+    Pawn wp5 = new Pawn('w');
+    Pawn wp6 = new Pawn('w');
+    Pawn wp7 = new Pawn('w');
+    Pawn wp8 = new Pawn('w');
+    
+    // Black pieces
+    Pawn bp1 = new Pawn('b');
+    Pawn bp2 = new Pawn('b');
+    Pawn bp3 = new Pawn('b');
+    Pawn bp4 = new Pawn('b');
+    Pawn bp5 = new Pawn('b');
+    Pawn bp6 = new Pawn('b');
+    Pawn bp7 = new Pawn('b');
+    Pawn bp8 = new Pawn('b');
+
+
     private String[][] notation = {
         {"8A", "8B", "8C", "8D", "8E", "8F", "8G", "8H"},
         {"7A", "7B", "7C", "7D", "7E", "7F", "7G", "7H"}, 
@@ -17,20 +38,20 @@ public class Board implements ChessBackend{
         {"1A", "1B", "1C", "1D", "1E", "1F", "1G", "1H"}
     };
 
-    private String[][] piecesOnBoard = {
-        {"", "", "","", "", "", "", ""},
-        {"bP", "bP", "bP","bP", "bP", "bP", "bP", "bP"}, 
-        {"", "", "","", "", "", "", ""},
-        {"", "", "","", "", "", "", ""},
-        {"", "", "","", "", "", "", ""},
-        {"", "", "","", "", "", "", ""},
-        {"wP", "wP", "wP","wP", "wP", "wP", "wP", "wP"},
-        {"", "", "","", "", "", "", ""}
+    private Piece[][] piecesOnBoard = {
+        {null, null, null, null, null, null, null, null},
+        {bp1, bp2, bp3, bp4, bp5, bp6, bp7, bp8}, 
+        {null, null, null, null, null, null, null, null},
+        {null, null, null, null, null, null, null, null},
+        {null, null, null, null, null, null, null, null},
+        {null, null, null, null, null, null, null, null},
+        {wp1, wp2, wp3, wp4, wp5, wp6, wp7, wp8},
+        {null, null, null, null, null, null, null, null}
     };
 
     //gets game state of board 
     @Override
-    public String getPieceAt(int row, int col){
+    public Piece getPieceAt(int row, int col){
         return piecesOnBoard[row][col];
     }
     
@@ -87,9 +108,9 @@ public class Board implements ChessBackend{
 
     //Returns piece's unicode values
     public String getPieceUnicode(String piece){
-        if(piece == "wP"){
+        if("wP".equals(piece)){
             return "\u2659";
-        }else if (piece == "bP"){
+        }else if ("bP".equals(piece)){
             return "\u265F";
         }else{
             return "";
