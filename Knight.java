@@ -8,9 +8,11 @@ public class Knight extends Piece{
     private static final int[][] JUMPS = {
         {2, 1}, {2, -1}, {-2, 1}, {-2, -1}, {1, 2}, {1, -2}, {-1, 2}, {-1, -2}
     };
+    @Override 
     public char getType() {
         return 'N';
     }
+    @Override 
     public List<int[]> getMoves(Board board, int row, int col) {
         List<int[]> moves = new ArrayList<>();
         addMoves(board, row, col, JUMPS, false, moves);

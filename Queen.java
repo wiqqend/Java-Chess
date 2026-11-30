@@ -5,9 +5,11 @@ public class Queen extends Piece {
     public Queen(char color) {
         super(color);
     }
+    @Override
     public char getType() {
         return 'Q';
     }
+    @Override
     public List<int[]> getMoves(Board board, int row, int col) {
         List<int[]> moves = new ArrayList<>();
         addMoves(board, row, col, NESW, true, moves);
