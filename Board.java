@@ -62,7 +62,12 @@ public class Board implements ChessBackend{
 
     @Override
     public boolean makeMove(int fromRow, int fromCol, int toRow, int toCol, char promotion){
-        
+        Piece piece = getPieceAt(fromRow, fromCol);
+        if(piece == null){
+            return false;
+        }
+
+        // implement logic to filter through move options until it gets the proper one then makes changes on board
         return false;
     };
 
