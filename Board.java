@@ -112,12 +112,12 @@ public class Board implements ChessBackend{
 
     @Override
     public boolean isCheckmate(){
-        return false;
+        return isCheck() && !hasLegalMoves((isWhiteTurn()) ? 'w' : 'b'); // true if IN check AND NOT having legal moves
     }
 
     @Override
     public boolean isStalemate(){
-        return false;
+        return !isCheck() && !hasLegalMoves((isWhiteTurn()) ? 'w' : 'b'); // true if NOT in check AND NOT having legal moves
     }
 
     @Override
