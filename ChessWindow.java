@@ -1,5 +1,8 @@
 import javax.swing.JFrame;
 
+/**
+ * The game window
+ */
 public class ChessWindow extends JFrame {
 
     public ChessWindow() {
