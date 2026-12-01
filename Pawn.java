@@ -21,6 +21,10 @@ public class Pawn extends Piece {
 
         if(newRow >= 0 && newRow <= 8 && board.getPieceAt(newRow, col) == null){
             moves.add(new int[]{newRow, col});
+            if(!hasMoved()){
+                newRow += direction;
+                moves.add(new int[]{newRow, col});
+            }
         }
         
         return moves;
