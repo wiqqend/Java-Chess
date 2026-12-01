@@ -2,20 +2,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Knight extends Piece{
-    public Knight(char color) { 
-        super(color); 
-    }
-    private static final int[][] JUMPS = {
-        {2, 1}, {2, -1}, {-2, 1}, {-2, -1}, {1, 2}, {1, -2}, {-1, 2}, {-1, -2}
-    };
-    @Override 
-    public char getType() {
-        return 'N';
-    }
-    @Override 
-    public List<int[]> getMoves(Board board, int row, int col) {
-        List<int[]> moves = new ArrayList<>();
-        addMoves(board, row, col, JUMPS, false, moves);
-        return moves;
-    }
+    // create a constuctor, with a char parameter for the color of the piece
+    
+    // create a static final 2d int array of possible moves
+    
+    // override gettype method to return 'N' for knight
+    
+    // override getMoves method to return a list(new arraylist) of possible moves for the knight
+    // call addmoves
+    
 }
