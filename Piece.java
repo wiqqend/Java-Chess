@@ -54,6 +54,23 @@ public abstract class Piece {
     }
     protected void addMoves(Board board, int row, int col, int[][] directions, boolean slide, List<int[]> moves){
         // Implementation for adding moves based on the piece's movement rules
-        
+        for(int[] dir : directions){
+            int newRow = row + dir[0];
+            int newCol = col + dir[1];
+            while(newRow >= 0 && newRow < 8 && newCol >= 0 && newCol < 8){
+                Piece target = board.getPieceAt(newRow, newCol);
+                if(target == null){
+                    moves.add(new int[]{newRow, newCol});
+                } else {
+                    if(target.getColor() != this.color){
+                        moves.add(new int[]{newRow, newCol});
+                    }
+                    break; // Stop in this direction after hitting a piece
+                }
+                if(!slide) break; // If not sliding, only one step is allowed
+                newRow += dir[0];
+                newCol += dir[1];
+            }
+       }
     }
 }
