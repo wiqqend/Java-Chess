@@ -57,7 +57,28 @@ public class Board implements ChessBackend{
     
     @Override
     public boolean hasLegalMoves(char color){
-        return false;
+        if (isCheck()) {
+            // this logic will be harder
+            // needs to check if (any moves are legal) and if (any moves stop check)
+            // so perhaps a Board.copy() method so we can test a move without affecting the main board
+            return true;
+        } else {
+            // loop through the board
+            // for each piece of the player to move
+            // if there is even one legal move return true
+            for (int i = 0; i < piecesOnBoard.length; i++) {
+                for (int j = 0; j < piecesOnBoard[i].length; j++) {
+                    if (piecesOnBoard[i][j] != null) { // prerequisite condition to avoid NullPointerException
+                        if (color == piecesOnBoard[i][j].getColor() && !piecesOnBoard[i][j].getMoves(this, i, j).isEmpty()) {
+                            // check for the same color; false == false; true == true
+                            return true;
+                        }
+                    }
+                }
+            }
+            // if this point has been reached, no legal moves
+            return false;
+        }
     }
 
     @Override
