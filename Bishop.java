@@ -1,5 +1,8 @@
 import java.util.ArrayList;
 import java.util.List;
+/**
+ * Bishop: move diagonally
+ */
 public class Bishop extends Piece {
     public Bishop(char color) {
         super(color);

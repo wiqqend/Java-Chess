@@ -1,8 +1,11 @@
 // All of this code was made with the help of Claude as we havent learned javax.swing
 
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
+/**
+ * render the game
+ */
 public class BoardPanel extends JPanel {
     private static final Color LIGHT = new Color(238, 238, 210);
     private static final Color DARK = new Color(118, 150, 86);

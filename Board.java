@@ -4,6 +4,9 @@
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+/**
+ * The game board
+ */
 public class Board implements ChessBackend{
     private String[] whiteCaptures = new String[15];
     private String[] blackCaptures = new String[15];
