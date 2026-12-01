@@ -65,9 +65,9 @@ public abstract class Piece {
                     if(target.getColor() != this.color){
                         moves.add(new int[]{newRow, newCol});
                     }
-                    break; // Stop in this direction after hitting a piece
+                    break; // stops if hits a piece
                 }
-                if(!slide) break; // If not sliding, only one step is allowed
+                if(!slide) break; // if the peice doesnt slide, stop after one move.
                 newRow += dir[0];
                 newCol += dir[1];
             }
