@@ -1,5 +1,5 @@
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Pawn extends Piece {
     public Pawn(char color) { 
@@ -29,10 +29,5 @@ public class Pawn extends Piece {
         
         return moves;
     }
-    @Override 
-    public List<int[]> getAttacks(Board board, int row, int col) {
-        List<int[]> attacks = new ArrayList<>();
 
-        return attacks;
-    }
 }
