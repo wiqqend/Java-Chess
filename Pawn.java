@@ -37,28 +37,16 @@ public class Pawn extends Piece {
         if(newRow >= 0 && newRow < 8 && (col+1) >= 0 && (col+1) < 8 && (board.getPieceAt(newRow, (col+1)) != null && board.getPieceAt(newRow, (col+1)).getColor() != this.getColor())){
             moves.add(new int[]{newRow, (col+1)});
         }  
-        if (board.isEnPassantTarget(newRow, (col-1))) {
-            moves.add(new int[]{newRow, (col-1)});
-        }
-        if (board.isEnPassantTarget(newRow, (col+1))) {
-            moves.add(new int[]{newRow, (col+1)});
-        }
-        if (board.getPieceAt(row, col).isWhite()){
-            if (board.isEnPassantCapture(row, col-1, 'b')) {
-                moves.add(new int[]{newRow, (col-1)});
+        // en passant
+        for (int i = -1; i <= 1; i += 2) {
+            int c = col + i;
+            if (c >= 0 && c < 8 && board.isEnPassantTarget(newRow, c)) {
+                Piece beside = board.getPieceAt(row, c);
+                if (beside instanceof Pawn && beside.getColor() != getColor()) {
+                    moves.add(new int[]{newRow, c});
+                }
             }
-            if (board.isEnPassantCapture(row, col+1, 'b')) {
-                moves.add(new int[]{newRow, (col+1)});
-            }
-        } else {
-            if (board.isEnPassantCapture(row, col-1, 'w')) {
-                moves.add(new int[]{newRow, (col-1)});
-            }
-            if (board.isEnPassantCapture(row, col+1, 'w')) {
-                moves.add(new int[]{newRow, (col+1)});
-            }  
         }
-        
         
         
         /*
