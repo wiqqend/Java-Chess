@@ -12,7 +12,7 @@ public class Board implements ChessBackend{
     private String[] blackCaptures = new String[15];
 
     // White Pieces, abbreviated
-    private ArrayList<Piece> wP = new ArrayList<>(Arrays.asList(new Piece[]{
+    private final ArrayList<Piece> wP = new ArrayList<>(Arrays.asList(new Piece[]{
         new Pawn('w'), new Pawn('w'), new Pawn('w'), new Pawn('w'), 
         new Pawn('w'), new Pawn('w'), new Pawn('w'), new Pawn('w'), 
         new Rook('w'), new Knight('w'), new Bishop('w'), new Queen('w'), 
@@ -20,14 +20,14 @@ public class Board implements ChessBackend{
     }));
 
     // Black pieces, abbreviated
-    private ArrayList<Piece> bP = new ArrayList<>(Arrays.asList(new Piece[]{
+    private final ArrayList<Piece> bP = new ArrayList<>(Arrays.asList(new Piece[]{
         new Pawn('b'), new Pawn('b'), new Pawn('b'), new Pawn('b'), 
         new Pawn('b'), new Pawn('b'), new Pawn('b'), new Pawn('b'), 
         new Rook('b'), new Knight('b'), new Bishop('b'), new Queen('b'), 
         new King('b'), new Bishop('b'), new Knight('b'), new Rook('b')
     }));
 
-    private String[][] notation = {
+    private final String[][] notation = {
         {"A8", "B8", "C8", "D8", "E8", "F8", "G8", "H8"},
         {"A7", "B7", "C7", "D7", "E7", "F7", "G7", "H7"}, 
         {"A6", "B6", "C6", "D6", "E6", "F6", "G6", "H6"},
@@ -38,7 +38,7 @@ public class Board implements ChessBackend{
         {"A1", "B1", "C1", "D1", "E1", "F1", "G1", "H1"}
     };
 
-    private Piece[][] piecesOnBoard = {
+    private final Piece[][] piecesOnBoard = {
         {bP.get(8), bP.get(9), bP.get(10), bP.get(11), bP.get(12), bP.get(13), bP.get(14), bP.get(15)},
         {bP.get(0), bP.get(1), bP.get(2), bP.get(3), bP.get(4), bP.get(5), bP.get(6), bP.get(7)}, 
         {null, null, null, null, null, null, null, null},
