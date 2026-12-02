@@ -150,6 +150,28 @@ public class Board implements ChessBackend{
 
     @Override
     public boolean isCheck(){
+        for (int i = 0; i < piecesOnBoard.length; i++) {
+            for (int j = 0; j < piecesOnBoard[i].length; j++) {
+                if (piecesOnBoard[i][j] != null) {
+                    switch (piecesOnBoard[i][j].getColor()) {
+                        case 'w' -> {
+                            for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
+                                if (piecesOnBoard[k[0]][k[1]].getCode().equals("bK")) {
+                                    return true;
+                                }
+                            }
+                        }
+                        case 'b' -> {
+                            for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
+                                if (piecesOnBoard[k[0]][k[1]].getCode().equals("wK")) {
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
         return false;
     }
 
