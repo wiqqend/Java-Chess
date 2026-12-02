@@ -19,15 +19,25 @@ public class Pawn extends Piece {
         int direction = isWhite() ? -1 : 1;
         int newRow = row + direction;
 
-        if(newRow >= 0 && newRow <= 8 && board.getPieceAt(newRow, col) == null){
+        if(newRow >= 0 && newRow < 8 && board.getPieceAt(newRow, col) == null){
             moves.add(new int[]{newRow, col});
-            if(!hasMoved()){
-                newRow += direction;
-                moves.add(new int[]{newRow, col});
+
+            int twoAhead = newRow + direction;
+            if(!hasMoved() && board.getPieceAt(twoAhead, col) == null){
+                moves.add(new int[]{twoAhead, col});
             }
+        }
+
+        // offers capture if piece is top left
+        if(newRow >= 0 && newRow < 8 && (col-1) >= 0 && (col-1) < 8 && (board.getPieceAt(newRow, (col-1)) != null && board.getPieceAt(newRow, (col-1)).getColor() != this.getColor())){
+            moves.add(new int[]{newRow, (col-1)});
+        }
+
+        // offers capture if piece is top right
+        if(newRow >= 0 && newRow < 8 && (col+1) >= 0 && (col+1) < 8 && (board.getPieceAt(newRow, (col+1)) != null && board.getPieceAt(newRow, (col+1)).getColor() != this.getColor())){
+            moves.add(new int[]{newRow, (col+1)});
         }
         
         return moves;
     }
-
 }
