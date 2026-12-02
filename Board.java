@@ -9,6 +9,19 @@ public class Board implements ChessBackend{
     private ArrayList<Piece> whiteCaptures = new ArrayList<>();
     private ArrayList<Piece> blackCaptures = new ArrayList<>();
     private ArrayList<String> moves = new ArrayList<>();
+    
+    public int[] enPassantTarget = null; // [row, col] of the square that can be captured en passant, or null if none
+    public void setEnPassantTarget(int row, int col) {
+        enPassantTarget = new int[]{row, col};
+    }
+    public void clearEnPassantTarget() {
+        enPassantTarget = null;
+    }
+    public boolean isEnPassantTarget(int row, int col) {
+        return enPassantTarget != null && enPassantTarget[0] == row && enPassantTarget[1] == col;
+    }
+   
+    
 
     private final String[][] notation = {
         {"a8", "b8", "c8", "d8", "e8", "f8", "g8", "h8"},
@@ -21,6 +34,7 @@ public class Board implements ChessBackend{
         {"a1", "b1", "c1", "d1", "e1", "f1", "g1", "h1"}
     };
 
+    
     private final Piece[][] piecesOnBoard;
 
     /**
@@ -60,7 +74,11 @@ public class Board implements ChessBackend{
      * @return
      */
     public Board copy () {
-        return new Board(piecesOnBoard);
+        Board b = new Board(piecesOnBoard);
+        if (enPassantTarget != null) {
+            b.setEnPassantTarget(enPassantTarget[0], enPassantTarget[1]);
+        }
+        return b;
     }
 
     //gets game state of board 
@@ -124,17 +142,33 @@ public class Board implements ChessBackend{
         }
         for(int[] move : piece.getMoves(this, fromRow, fromCol)){
             if(move[0] == toRow && move[1] == toCol){
-                // default move
-                // Castling will go here
-                if (piecesOnBoard[toRow][toCol] != null) { // record captures
-                    if (isWhiteTurn()) {
-                        whiteCaptures.add(piecesOnBoard[toRow][toCol]);
-                        moveNotation += 'x';
-                    }
+                Piece captured = piecesOnBoard[toRow][toCol];
+
+                // en passant: the captured pawn sits beside the start square
+                if (piece instanceof Pawn && captured == null && fromCol != toCol) {
+                    captured = piecesOnBoard[fromRow][toCol];
+                    piecesOnBoard[fromRow][toCol] = null;
                 }
+
+                if (captured != null) {
+                    if (piece.getColor() == 'w') {
+                        whiteCaptures.add(captured);
+                    } else {
+                        blackCaptures.add(captured);
+                    }
+                    moveNotation += 'x';
+                }
+
                 piecesOnBoard[toRow][toCol] = piece;
                 piecesOnBoard[fromRow][fromCol] = null;
                 piece.setMoved(true);
+
+                // update the target after the capture is handled
+                clearEnPassantTarget();
+                if (piece instanceof Pawn && Math.abs(toRow - fromRow) == 2) {
+                    setEnPassantTarget((fromRow + toRow) / 2, fromCol);
+                }
+
                 moveNotation += notation[toRow][toCol];
                 moves.add(moveNotation);
                 return true;
