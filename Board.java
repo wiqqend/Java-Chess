@@ -9,6 +9,38 @@ public class Board implements ChessBackend{
     private ArrayList<Piece> whiteCaptures = new ArrayList<>();
     private ArrayList<Piece> blackCaptures = new ArrayList<>();
     private ArrayList<String> moves = new ArrayList<>();
+    
+    public int[] enPassantTarget = null; // [row, col] of the square that can be captured en passant, or null if none
+    public void setEnPassantTarget(int row, int col) {
+        enPassantTarget = new int[]{row, col};
+    }
+    public void clearEnPassantTarget() {
+        enPassantTarget = null;
+    }
+    public int[] getEnPassantTarget() {
+        return enPassantTarget;
+    }
+    public boolean isEnPassantTarget(int row, int col) {
+        return enPassantTarget != null && enPassantTarget[0] == row && enPassantTarget[1] == col;
+    }
+    public boolean isEnPassantCapture(int fromRow, int fromCol, char color) {
+        if (enPassantTarget == null) {
+            return false;
+        }
+        // check if the move is a diagonal move to the en passant target square
+        int toRow = enPassantTarget[0];
+        int toCol = enPassantTarget[1];
+        return Math.abs(fromCol - toCol) == 1 && fromRow + (color == 'w' ? 1 : -1) == toRow && toRow == enPassantTarget[0] && toCol == enPassantTarget[1];
+    }
+    public void handleEnPassantCapture(int fromRow, int fromCol, int toRow, int toCol) {
+        if (isEnPassantCapture(fromRow, fromCol, toRow, toCol)) {
+            // remove the captured pawn
+            int capturedPawnRow = fromRow; // the captured pawn is on the same row as the moving pawn
+            int capturedPawnCol = toCol; // the captured pawn is in the column of the destination square
+            piecesOnBoard[capturedPawnRow][capturedPawnCol] = null;
+        }
+    }
+    
 
     private String[][] notation = {
         {"a8", "b8", "c8", "d8", "e8", "f8", "g8", "h8"},
@@ -21,6 +53,7 @@ public class Board implements ChessBackend{
         {"a1", "b1", "c1", "d1", "e1", "f1", "g1", "h1"}
     };
 
+    
     private final Piece[][] piecesOnBoard;
 
     /**

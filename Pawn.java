@@ -36,7 +36,39 @@ public class Pawn extends Piece {
         // offers capture if piece is top right
         if(newRow >= 0 && newRow < 8 && (col+1) >= 0 && (col+1) < 8 && (board.getPieceAt(newRow, (col+1)) != null && board.getPieceAt(newRow, (col+1)).getColor() != this.getColor())){
             moves.add(new int[]{newRow, (col+1)});
+        }  
+        if (board.isEnPassantTarget(newRow, (col-1))) {
+            moves.add(new int[]{newRow, (col-1)});
         }
+        if (board.isEnPassantTarget(newRow, (col+1))) {
+            moves.add(new int[]{newRow, (col+1)});
+        }
+        if (board.getPieceAt(row, col).isWhite()){
+            if (board.isEnPassantCapture(row, col-1, 'b')) {
+                moves.add(new int[]{newRow, (col-1)});
+            }
+            if (board.isEnPassantCapture(row, col+1, 'b')) {
+                moves.add(new int[]{newRow, (col+1)});
+            }
+        } else {
+            if (board.isEnPassantCapture(row, col-1, 'w')) {
+                moves.add(new int[]{newRow, (col-1)});
+            }
+            if (board.isEnPassantCapture(row, col+1, 'w')) {
+                moves.add(new int[]{newRow, (col+1)});
+            }  
+        }
+        
+        
+        
+        /*
+    In Pawn.java
+
+Remove the two handleEnPassantCapture calls from getMoves. This method only lists moves. Other code calls it to test moves, so it must not change the board.
+Keep only one en passant check per side. Right now isEnPassantTarget and isEnPassantCapture both add the same move, so you get duplicates.
+Make the pawn check that the capture is legal for its own color. A white pawn should not capture the square skipped by another white pawn. The target must belong to an enemy pawn's move.
+Delete the big comment block. It is only noise now.
+    }*/
         
         return moves;
     }
