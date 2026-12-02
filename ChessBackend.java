@@ -48,10 +48,6 @@ public interface ChessBackend {
      */
     boolean isStalemate();
     /**
-     * start a new game
-     */
-    void newGame();
-    /**
      * revert the last move
      * @return success
      */
@@ -66,5 +62,5 @@ public interface ChessBackend {
      * @param byWhite the player in question
      * @return the captured pieces
      */
-    List<String> getCapturedPieces(boolean byWhite);
+    List<Piece> getCapturedPieces(boolean byWhite);
 }
