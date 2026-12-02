@@ -6,6 +6,9 @@ import java.util.List;
  * The game board
  */
 public class Board implements ChessBackend{
+
+    int turns = 1;
+
     private String[] whiteCaptures = new String[15];
     private String[] blackCaptures = new String[15];
 
@@ -116,6 +119,10 @@ public class Board implements ChessBackend{
             return false;
         }
 
+        if(piece.isWhite() != isWhiteTurn()){
+            return false;
+        }
+
         // implement logic to filter through move options until it gets the proper one then makes changes on board
         for(int[] move : piece.getMoves(this, fromRow, fromCol)){
             if(move[0] == toRow && move[1] == toCol){
@@ -124,6 +131,7 @@ public class Board implements ChessBackend{
                 piecesOnBoard[toRow][toCol] = piece;
                 piecesOnBoard[fromRow][fromCol] = null;
                 piece.setMoved(true);
+                turns++;
                 return true;
             }
         }
@@ -132,6 +140,9 @@ public class Board implements ChessBackend{
 
     @Override
     public boolean isWhiteTurn(){
+        if(turns % 2 != 0){
+            return true;
+        }
         return false;
     }
 
