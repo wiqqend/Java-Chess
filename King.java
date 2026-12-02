@@ -13,7 +13,7 @@ public class King extends Piece{
     public List<int[]> getMoves(Board board, int row, int col) {
         List<int[]> moves = new ArrayList<>();
         addMoves(board, row, col, NESW, false, moves);
-        addMoves(board, row, col, DIAG, false, moves);       
+        addMoves(board, row, col, DIAG, false, moves);
         return moves;
     }
 }
