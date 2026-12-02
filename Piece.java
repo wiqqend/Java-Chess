@@ -111,7 +111,7 @@ public abstract class Piece {
             while(newRow >= 0 && newRow < 8 && newCol >= 0 && newCol < 8){
                 Piece target = board.getPieceAt(newRow, newCol);
                 Board temp = board.copy(); // the most useful method of all time oh my god
-                temp.makeMove(row, col, newRow, newCol, 'N');
+                temp.makeMove(row, col, newRow, newCol, true, 'N');
                 if (!temp.isCheck(color)) { // cannot play any move that results in Check (on you)
                     // Board.isCheck(char color) checks if the <color> king is under attack
                     if(target == null){

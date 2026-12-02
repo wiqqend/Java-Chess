@@ -26,7 +26,7 @@ public interface ChessBackend {
      * @param promotion if the piece is a pawn, then what piece it promotes into
      * @return success
      */
-    boolean makeMove(int fromRow, int fromCol, int toRow, int toCol, char promotion);
+    boolean makeMove(int fromRow, int fromCol, int toRow, int toCol, boolean isTest, char promotion);
     /**
      * if the turn is white's
      * @return if the turn is white's

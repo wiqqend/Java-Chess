@@ -81,7 +81,7 @@ public class Board implements ChessBackend{
                             // this code will run if there is a move that can be played, ignoring king safety
                             for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
                                 Board temp = this.copy();
-                                temp.makeMove(i, j, k[0], k[1], 'R');
+                                temp.makeMove(i, j, k[0], k[1], true, 'R');
                                 if (!temp.isCheck()) { // only if the move stopped check
                                     return true;
                                 }
@@ -111,7 +111,7 @@ public class Board implements ChessBackend{
     }
 
     @Override
-    public boolean makeMove(int fromRow, int fromCol, int toRow, int toCol, char promotion){
+    public boolean makeMove(int fromRow, int fromCol, int toRow, int toCol, boolean isTest, char promotion){
         Piece piece = getPieceAt(fromRow, fromCol);
         if(piece == null){
             return false;
@@ -122,26 +122,35 @@ public class Board implements ChessBackend{
         if (!(piece instanceof Pawn)) {
             moveNotation += piece.getType();
         }
-        for(int[] move : piece.getMoves(this, fromRow, fromCol)){
-            if(move[0] == toRow && move[1] == toCol){
-                // default move
-                // Castling will go here
-                if (piecesOnBoard[toRow][toCol] != null) { // record captures
-                    if (isWhiteTurn()) {
-                        whiteCaptures.add(piecesOnBoard[toRow][toCol]);
-                        moveNotation += 'x';
+        // default move
+        // Castling will go here
+        if (isTest) {
+            piecesOnBoard[toRow][toCol] = piece;
+            piecesOnBoard[fromRow][fromCol] = null;
+            piece.setMoved(true);
+            return true;
+        } else {
+            for(int[] move : piece.getMoves(this, fromRow, fromCol)){
+                if(move[0] == toRow && move[1] == toCol){
+                    // default move
+                    // Castling will go here
+                    if (piecesOnBoard[toRow][toCol] != null) { // record captures
+                        if (isWhiteTurn()) {
+                            whiteCaptures.add(piecesOnBoard[toRow][toCol]);
+                            moveNotation += 'x';
+                        }
                     }
+                    piecesOnBoard[toRow][toCol] = piece;
+                    piecesOnBoard[fromRow][fromCol] = null;
+                    piece.setMoved(true);
+                    moveNotation += notation[toRow][toCol];
+                    moves.add(moveNotation);
+                    return true;
                 }
-                piecesOnBoard[toRow][toCol] = piece;
-                piecesOnBoard[fromRow][fromCol] = null;
-                piece.setMoved(true);
-                moveNotation += notation[toRow][toCol];
-                moves.add(moveNotation);
-                return true;
             }
+            return false;
         }
-        return false;
-    };
+    }
 
     @Override
     public boolean isWhiteTurn(){
@@ -155,13 +164,13 @@ public class Board implements ChessBackend{
                 if (piecesOnBoard[i][j] != null) {
                     if (isWhiteTurn() && !piecesOnBoard[i][j].isWhite()) { // white turn, black piece
                         for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
-                            if (piecesOnBoard[k[0]][k[1]].getCode().equals("wK")) {
+                            if (piecesOnBoard[k[0]][k[1]] != null && piecesOnBoard[k[0]][k[1]].getCode().equals("wK")) {
                                 return true;
                             }
                         }
                     } else if (!isWhiteTurn() && piecesOnBoard[i][j].isWhite()) { // black turn, white piece
                         for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
-                            if (piecesOnBoard[k[0]][k[1]].getCode().equals("bK")) {
+                            if (piecesOnBoard[k[0]][k[1]] != null && piecesOnBoard[k[0]][k[1]].getCode().equals("bK")) {
                                 return true;
                             }
                         }
@@ -183,13 +192,13 @@ public class Board implements ChessBackend{
                 if (piecesOnBoard[i][j] != null) {
                     if (color == 'w' && !piecesOnBoard[i][j].isWhite()) { // white king, black piece
                         for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
-                            if (piecesOnBoard[k[0]][k[1]].getCode().equals("wK")) {
+                            if (piecesOnBoard[k[0]][k[1]] != null && piecesOnBoard[k[0]][k[1]].getCode().equals("wK")) {
                                 return true;
                             }
                         }
                     } else if (color == 'b' && piecesOnBoard[i][j].isWhite()) { // black king, white piece
                         for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
-                            if (piecesOnBoard[k[0]][k[1]].getCode().equals("bK")) {
+                            if (piecesOnBoard[k[0]][k[1]] != null && piecesOnBoard[k[0]][k[1]].getCode().equals("bK")) {
                                 return true;
                             }
                         }
