@@ -25,14 +25,14 @@ public abstract class Piece {
      * @return the new piece
      */
      public static Piece create(char color, char type) {
-        switch (type) {
-            case 'K': return new King(color);
-            case 'Q': return new Queen(color);
-            case 'R': return new Rook(color);
-            case 'B': return new Bishop(color);
-            case 'N': return new Knight(color);
-            default:  return new Pawn(color);
-        }
+        return switch (type) {
+            case 'K' -> new King(color);
+            case 'Q' -> new Queen(color);
+            case 'R' -> new Rook(color);
+            case 'B' -> new Bishop(color);
+            case 'N' -> new Knight(color);
+            default -> new Pawn(color);
+        };
     }
     /**
      * get the color of the piece
