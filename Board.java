@@ -4,6 +4,9 @@
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+/**
+ * The game board
+ */
 public class Board implements ChessBackend{
     private String[] whiteCaptures = new String[15];
     private String[] blackCaptures = new String[15];
@@ -25,14 +28,14 @@ public class Board implements ChessBackend{
     }));
 
     private String[][] notation = {
-        {"8A", "8B", "8C", "8D", "8E", "8F", "8G", "8H"},
-        {"7A", "7B", "7C", "7D", "7E", "7F", "7G", "7H"}, 
-        {"6A", "6B", "6C", "6D", "6E", "6F", "6G", "6H"},
-        {"5A", "5B", "5C", "5D", "5E", "5F", "5G", "5H"},
-        {"4A", "4B", "4C", "4D", "4E", "4F", "4G", "4H"},
-        {"3A", "3B", "3C", "3D", "3E", "3F", "3G", "3H"},
-        {"2A", "2B", "2C", "2D", "2E", "2F", "2G", "2H"},
-        {"1A", "1B", "1C", "1D", "1E", "1F", "1G", "1H"}
+        {"A8", "B8", "C8", "D8", "E8", "F8", "G8", "H8"},
+        {"A7", "B7", "C7", "D7", "E7", "F7", "G7", "H7"}, 
+        {"A6", "B6", "C6", "D6", "E6", "F6", "G6", "H6"},
+        {"A5", "B5", "C5", "D5", "E5", "F5", "G5", "H5"},
+        {"A4", "B4", "C4", "D4", "E4", "F4", "G4", "H4"},
+        {"A3", "B3", "C3", "D3", "E3", "F3", "G3", "H3"},
+        {"A2", "B2", "C2", "D2", "E2", "F2", "G2", "H2"},
+        {"A1", "B1", "C1", "D1", "E1", "F1", "G1", "H1"}
     };
 
     private Piece[][] piecesOnBoard = {
@@ -54,7 +57,28 @@ public class Board implements ChessBackend{
     
     @Override
     public boolean hasLegalMoves(char color){
-        return false;
+        if (isCheck()) {
+            // this logic will be harder
+            // needs to check if (any moves are legal) and if (any moves stop check)
+            // so perhaps a Board.copy() method so we can test a move without affecting the main board
+            return true;
+        } else {
+            // loop through the board
+            // for each piece of the player to move
+            // if there is even one legal move return true
+            for (int i = 0; i < piecesOnBoard.length; i++) {
+                for (int j = 0; j < piecesOnBoard[i].length; j++) {
+                    if (piecesOnBoard[i][j] != null) { // prerequisite condition to avoid NullPointerException
+                        if (color == piecesOnBoard[i][j].getColor() && !piecesOnBoard[i][j].getMoves(this, i, j).isEmpty()) {
+                            // check for the same color; false == false; true == true
+                            return true;
+                        }
+                    }
+                }
+            }
+            // if this point has been reached, no legal moves
+            return false;
+        }
     }
 
     @Override
@@ -88,12 +112,12 @@ public class Board implements ChessBackend{
 
     @Override
     public boolean isCheckmate(){
-        return false;
+        return isCheck() && !hasLegalMoves((isWhiteTurn()) ? 'w' : 'b'); // true if IN check AND NOT having legal moves
     }
 
     @Override
     public boolean isStalemate(){
-        return false;
+        return !isCheck() && !hasLegalMoves((isWhiteTurn()) ? 'w' : 'b'); // true if NOT in check AND NOT having legal moves
     }
 
     @Override
