@@ -110,14 +110,19 @@ public abstract class Piece {
             int newCol = col + dir[1];
             while(newRow >= 0 && newRow < 8 && newCol >= 0 && newCol < 8){
                 Piece target = board.getPieceAt(newRow, newCol);
-                if(target == null){
-                    moves.add(new int[]{newRow, newCol});
-                } else {
-                    if(target.getColor() != this.color){
+                Board temp = board.copy(); // the most useful method of all time oh my god
+                temp.makeMove(row, col, newRow, newCol, 'N');
+                if (!temp.isCheck()) { // cannot play any move that results in Check (on you)
+                    if(target == null){
                         moves.add(new int[]{newRow, newCol});
+                    } else {
+                        if(target.getColor() != this.color){
+                            moves.add(new int[]{newRow, newCol});
+                        }
+                        break; // stops if hits a piece
                     }
-                    break; // stops if hits a piece
                 }
+
                 if(!slide) break; // if the peice doesnt slide, stop after one move.
                 newRow += dir[0];
                 newCol += dir[1];

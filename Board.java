@@ -10,7 +10,7 @@ public class Board implements ChessBackend{
     private ArrayList<Piece> blackCaptures = new ArrayList<>();
     private ArrayList<String> moves = new ArrayList<>();
 
-    private String[][] notation = {
+    private final String[][] notation = {
         {"a8", "b8", "c8", "d8", "e8", "f8", "g8", "h8"},
         {"a7", "b7", "c7", "d7", "e7", "f7", "g7", "h7"}, 
         {"a6", "b6", "c6", "d6", "e6", "f6", "g6", "h6"},
@@ -150,6 +150,25 @@ public class Board implements ChessBackend{
 
     @Override
     public boolean isCheck(){
+        for (int i = 0; i < piecesOnBoard.length; i++) {
+            for (int j = 0; j < piecesOnBoard[i].length; j++) {
+                if (piecesOnBoard[i][j] != null) {
+                    if (isWhiteTurn() && !piecesOnBoard[i][j].isWhite()) { // white turn, black piece
+                        for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
+                            if (piecesOnBoard[k[0]][k[1]].getCode().equals("wK")) {
+                                return true;
+                            }
+                        }
+                    } else if (!isWhiteTurn() && piecesOnBoard[i][j].isWhite()) { // black turn, white piece
+                        for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
+                            if (piecesOnBoard[k[0]][k[1]].getCode().equals("bK")) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
         return false;
     }
 
