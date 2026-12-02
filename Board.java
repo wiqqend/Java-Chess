@@ -182,31 +182,22 @@ public class Board implements ChessBackend{
     }
 
     /**
-     * if the king of the specified color is in check
-     * @param color the king to check for
-     * @return if is in check
+     * check if the piece at the coords is pinned
+     * @param row row of piece
+     * @param col col of piece
+     * @return if the piece is pinned
      */
-    public boolean isCheck(char color){
+    public boolean isPinned (int row, int col, int[] dir) {
+        Piece piece = getPieceAt(row, col);
+        int[] kPos = new int[2];
         for (int i = 0; i < piecesOnBoard.length; i++) {
             for (int j = 0; j < piecesOnBoard[i].length; j++) {
-                if (piecesOnBoard[i][j] != null) {
-                    if (color == 'w' && !piecesOnBoard[i][j].isWhite()) { // white king, black piece
-                        for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
-                            if (piecesOnBoard[k[0]][k[1]] != null && piecesOnBoard[k[0]][k[1]].getCode().equals("wK")) {
-                                return true;
-                            }
-                        }
-                    } else if (color == 'b' && piecesOnBoard[i][j].isWhite()) { // black king, white piece
-                        for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
-                            if (piecesOnBoard[k[0]][k[1]] != null && piecesOnBoard[k[0]][k[1]].getCode().equals("bK")) {
-                                return true;
-                            }
-                        }
-                    }
+                if (getPieceAt(i, j).getCode().equals(piece.getColor() + "K")) {
+                    kPos[0] = i; kPos[1] = j;
                 }
             }
         }
-        return false;
+        return piece.isPinned(row, col, kPos, dir, this);
     }
 
     @Override

@@ -16,4 +16,9 @@ public class King extends Piece{
         addMoves(board, row, col, DIAG, false, moves);
         return moves;
     }
+
+    @Override
+    public boolean isPinned (int row, int col, int[] kPos, int[] dir, Board board) {
+        return false;
+    }
 }
