@@ -1,78 +1,18 @@
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * handle user stats
  */
-public class UserStats {
-    
-    /**
-     * a format to store stats in
-     */
-    public static class Record{
-        private final String id;
-        private final String name;
-        private int wins;
-        private int games;
-
-        /**
-         * create a new record
-         * @param id the record id
-         * @param name the record name
-         */
-        private Record(String id, String name) {
-            this.id = id;
-            this.name = name;
-        }
-        /**
-         * see the record's id
-         * @return the id
-         */
-        public String getId(){
-            return id;
-        }
-        /**
-         * see the record's name
-         * @return the name
-         */
-        public String getName(){
-            return name;
-        }
-        /**
-         * get the number of wins
-         * @return wins
-         */
-        public int getWins(){
-            return wins;
-        }
-        /**
-         * get the number of games
-         * @return games
-         */
-        public int getGames(){
-            return games;
-        }
-        /**
-         * get the winrate of the player
-         * @return winrate
-         */
-        public double getWinRate(){
-            if (games == 0){
-                return 0;
-            }
-            else{
-                return 100.0 * wins / games;
-            }
-        }
-        @Override
-        public String toString(){
-            return id + "," + name + "," + wins + "," + games + "," + getWinRate() + "%";
-        }
-    }
-
+public class UserStats{
     private final String fileName;
     private final List<Record> records = new ArrayList<>();
-
     /**
      * Create a new stats object
      * @param fileName the file to store stats in
@@ -88,7 +28,7 @@ public class UserStats {
      */
     public Record find(String id){
         for (Record r : records){
-            if (r.id.equalsIgnoreCase(id.trim())){
+            if (r.getId().equalsIgnoreCase(id.trim())){
                 return r;
             }
         }
@@ -117,11 +57,11 @@ public class UserStats {
      */
     public boolean recordWin(Record winner, Record loser){
         if (winner != null) {
-            winner.wins++;
-            winner.games++;
+            winner.addWin();
+            winner.addGame();
         }
         if (loser != null) {
-            loser.games++;
+            loser.addGame();
         }
         return save();
     }
@@ -133,10 +73,10 @@ public class UserStats {
      */
     public boolean recordDraw(Record p1, Record p2){
         if (p1 != null) {
-            p1.games++;
+            p1.addGame();
         }
         if (p2 != null) {
-            p2.games++;
+            p2.addGame();
         }
         return save();
     }
@@ -154,8 +94,8 @@ public class UserStats {
                 String[] parts = line.split(",");
                 if (parts.length >= 4) {
                     Record r = new Record(parts[0], parts[1]);
-                    r.wins = Integer.parseInt(parts[2]);
-                    r.games = Integer.parseInt(parts[3]);
+                    r.setWins(Integer.parseInt(parts[2]));
+                    r.setGames(Integer.parseInt(parts[3]));
                     records.add(r);
                 }
             }
