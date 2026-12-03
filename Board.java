@@ -80,6 +80,7 @@ public class Board implements ChessBackend{
         if (enPassantTarget != null) {
             b.setEnPassantTarget(enPassantTarget[0], enPassantTarget[1]);
         }
+        b.turns = turns;
         return b;
     }
 
@@ -143,18 +144,19 @@ public class Board implements ChessBackend{
 
         // implement logic to filter through move options until it gets the proper one then makes changes on board
         String moveNotation = "";
-        if (!(piece instanceof Pawn)) {
-            moveNotation += piece.getType();
-        }
         for(int[] move : piece.getMoves(this, fromRow, fromCol, false)){
             if(move[0] == toRow && move[1] == toCol){
+                boolean castling = piece instanceof King && Math.abs(toCol - fromCol) == 2;
+                if (!castling && !(piece instanceof Pawn)) {
+                    moveNotation += piece.getType();
+                }
                 // castling rook movement --> king movement handled in King.java
-                if(piece instanceof King && Math.abs(toCol - fromCol) == 2){
+                if(castling){
                     if(toCol == 6){ // kingside
                         Piece rook = getPieceAt(fromRow, 7);
                         piecesOnBoard[fromRow][5] = rook;
                         piecesOnBoard[fromRow][7] = null;
-                        moveNotation += "O-O";
+                        moveNotation = "O-O";
                         rook.setMoved(true);
                         if (piece.getColor() == 'w') {
                             whiteCastled = true;
@@ -165,7 +167,7 @@ public class Board implements ChessBackend{
                         Piece rook = getPieceAt(fromRow, 0);
                         piecesOnBoard[fromRow][3] = rook;
                         piecesOnBoard[fromRow][0] = null;
-                        moveNotation += "O-O-O";
+                        moveNotation = "O-O-O";
                         rook.setMoved(true);
                         if (piece.getColor() == 'w') {
                             whiteCastled = true;
@@ -200,19 +202,13 @@ public class Board implements ChessBackend{
                 if (piece instanceof Pawn && Math.abs(toRow - fromRow) == 2) {
                     setEnPassantTarget((fromRow + toRow) / 2, fromCol);
                 }
-                moveNotation += 'x';
+                if (!castling) {
+                    moveNotation += notation[toRow][toCol];
+                }
+                moves.add(moveNotation);
+                turns++;
+                return true;
             }
-            piecesOnBoard[toRow][toCol] = piece;
-            piecesOnBoard[fromRow][fromCol] = null;
-            piece.setMoved(true);
-            // update the target after the capture is handled
-            clearEnPassantTarget();
-            if (piece instanceof Pawn && Math.abs(toRow - fromRow) == 2) {
-                setEnPassantTarget((fromRow + toRow) / 2, fromCol);
-            }
-            moveNotation += notation[toRow][toCol];
-            moves.add(moveNotation);
-            return true;
         }
         return false;
     }

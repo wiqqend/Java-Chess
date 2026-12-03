@@ -66,7 +66,7 @@ public class Knight extends Piece{
                     }
                 } else { // below-right
                     while (row + offset < 8 && col + offset < 8) {
-                        Piece p = board.getPieceAt(row - offset, col - offset);
+                        Piece p = board.getPieceAt(row + offset, col + offset);
                         if (p != null) {
                             return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
                         }
@@ -77,7 +77,7 @@ public class Knight extends Piece{
                 int offset = 1;
                 if (col < kPos[1]) { // below-left
                     while (row + offset < 8 && col - offset >= 0) {
-                        Piece p = board.getPieceAt(row - offset, col - offset);
+                        Piece p = board.getPieceAt(row + offset, col - offset);
                         if (p != null) {
                             return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
                         }
@@ -85,7 +85,7 @@ public class Knight extends Piece{
                     }
                 } else { // above-right
                     while (row - offset >= 0 && col + offset < 8) {
-                        Piece p = board.getPieceAt(row - offset, col - offset);
+                        Piece p = board.getPieceAt(row - offset, col + offset);
                         if (p != null) {
                             return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
                         }

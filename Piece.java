@@ -183,31 +183,35 @@ public abstract class Piece {
         } else if (row - kPos[0] == col - kPos[1]) { // same diagonal, top-left to bottom-right
             int offset = 1;
             if (row < kPos[0]) { // above left
-                while (row - offset >= 0 && col - offset >= 0) {
-                    if (board.getPieceAt(row - offset, col - offset) != null) {
-                        return board.getPieceAt(row - offset, col - offset).getCode().equals(this.color + "K");
-                    }
-                }
-            } else { // below right
-                while (row + offset < 8 && col + offset < 8) {
+                while (row + offset <= kPos[0] && col + offset <= kPos[1]) {
                     if (board.getPieceAt(row + offset, col + offset) != null) {
                         return board.getPieceAt(row + offset, col + offset).getCode().equals(this.color + "K");
                     }
+                    offset++;
+                }
+            } else { // below right
+                while (row - offset >= kPos[0] && col - offset >= kPos[1]) {
+                    if (board.getPieceAt(row - offset, col - offset) != null) {
+                        return board.getPieceAt(row - offset, col - offset).getCode().equals(this.color + "K");
+                    }
+                    offset++;
                 }
             }
         } else if (row - kPos[0] == kPos[1] - col) { // the other diagonal, top-right to bottom-left
             int offset = 1;
             if (row < kPos[0]) { // above right
-                while (row - offset >= 0 && col + offset < 8) {
-                    if (board.getPieceAt(row - offset, col + offset) != null) {
-                        return board.getPieceAt(row - offset, col + offset).getCode().equals(this.color + "K");
-                    }
-                }
-            } else { // below left
-                while (row + offset < 8 && col - offset >= 0) {
+                while (row + offset <= kPos[0] && col - offset >= kPos[1]) {
                     if (board.getPieceAt(row + offset, col - offset) != null) {
                         return board.getPieceAt(row + offset, col - offset).getCode().equals(this.color + "K");
                     }
+                    offset++;
+                }
+            } else { // below left
+                while (row - offset >= kPos[0] && col + offset <= kPos[1]) {
+                    if (board.getPieceAt(row - offset, col + offset) != null) {
+                        return board.getPieceAt(row - offset, col + offset).getCode().equals(this.color + "K");
+                    }
+                    offset++;
                 }
             }
         }
