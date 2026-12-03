@@ -110,10 +110,8 @@ public abstract class Piece {
             int newCol = col + dir[1];
             while(newRow >= 0 && newRow < 8 && newCol >= 0 && newCol < 8){
                 Piece target = board.getPieceAt(newRow, newCol);
-                Board temp = board.copy(); // the most useful method of all time oh my god
-                temp.makeMove(row, col, newRow, newCol, 'N');
-                if (!temp.isCheck(color)) { // cannot play any move that results in Check (on you)
-                    // Board.isCheck(char color) checks if the <color> king is under attack
+                // now check for a pin
+                if (board.isPinned(row, col, dir)) {
                     if(target == null){
                         moves.add(new int[]{newRow, newCol});
                     } else {
@@ -122,12 +120,24 @@ public abstract class Piece {
                         }
                         break; // stops if hits a piece
                     }
+                } else {
+                    break; // no need to continue if the piece is pinned; all moves in this direction will have the same result
                 }
-
                 if(!slide) break; // if the peice doesnt slide, stop after one move.
                 newRow += dir[0];
                 newCol += dir[1];
             }
-       }
+        }
     }
+
+    /**
+     * Check if the piece is currently pinned
+     * @param row self-explanatory
+     * @param col self-explanatory
+     * @param kPos position of king
+     * @param dir direction of movement
+     * @param board all the other pieces
+     * @return if pinned
+     */
+    public abstract boolean isPinned (int row, int col, int[] kPos, int[] dir, Board board);
 }

@@ -99,7 +99,7 @@ public class Board implements ChessBackend{
                             // this code will run if there is a move that can be played, ignoring king safety
                             for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
                                 Board temp = this.copy();
-                                temp.makeMove(i, j, k[0], k[1], 'R');
+                                temp.makeMove(i, j, k[0], k[1], true, 'R');
                                 if (!temp.isCheck()) { // only if the move stopped check
                                     return true;
                                 }
@@ -129,7 +129,7 @@ public class Board implements ChessBackend{
     }
 
     @Override
-    public boolean makeMove(int fromRow, int fromCol, int toRow, int toCol, char promotion){
+    public boolean makeMove(int fromRow, int fromCol, int toRow, int toCol, boolean isTest, char promotion){
         Piece piece = getPieceAt(fromRow, fromCol);
         if(piece == null){
             return false;
@@ -173,9 +173,9 @@ public class Board implements ChessBackend{
                 moves.add(moveNotation);
                 return true;
             }
+            return false;
         }
-        return false;
-    };
+    }
 
     @Override
     public boolean isWhiteTurn(){
@@ -189,13 +189,13 @@ public class Board implements ChessBackend{
                 if (piecesOnBoard[i][j] != null) {
                     if (isWhiteTurn() && !piecesOnBoard[i][j].isWhite()) { // white turn, black piece
                         for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
-                            if (piecesOnBoard[k[0]][k[1]].getCode().equals("wK")) {
+                            if (piecesOnBoard[k[0]][k[1]] != null && piecesOnBoard[k[0]][k[1]].getCode().equals("wK")) {
                                 return true;
                             }
                         }
                     } else if (!isWhiteTurn() && piecesOnBoard[i][j].isWhite()) { // black turn, white piece
                         for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
-                            if (piecesOnBoard[k[0]][k[1]].getCode().equals("bK")) {
+                            if (piecesOnBoard[k[0]][k[1]] != null && piecesOnBoard[k[0]][k[1]].getCode().equals("bK")) {
                                 return true;
                             }
                         }
@@ -207,31 +207,22 @@ public class Board implements ChessBackend{
     }
 
     /**
-     * if the king of the specified color is in check
-     * @param color the king to check for
-     * @return if is in check
+     * check if the piece at the coords is pinned
+     * @param row row of piece
+     * @param col col of piece
+     * @return if the piece is pinned
      */
-    public boolean isCheck(char color){
+    public boolean isPinned (int row, int col, int[] dir) {
+        Piece piece = getPieceAt(row, col);
+        int[] kPos = new int[2];
         for (int i = 0; i < piecesOnBoard.length; i++) {
             for (int j = 0; j < piecesOnBoard[i].length; j++) {
-                if (piecesOnBoard[i][j] != null) {
-                    if (color == 'w' && !piecesOnBoard[i][j].isWhite()) { // white king, black piece
-                        for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
-                            if (piecesOnBoard[k[0]][k[1]].getCode().equals("wK")) {
-                                return true;
-                            }
-                        }
-                    } else if (color == 'b' && piecesOnBoard[i][j].isWhite()) { // black king, white piece
-                        for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
-                            if (piecesOnBoard[k[0]][k[1]].getCode().equals("bK")) {
-                                return true;
-                            }
-                        }
-                    }
+                if (getPieceAt(i, j) != null && getPieceAt(i, j).getCode().equals(piece.getColor() + "K")) {
+                    kPos[0] = i; kPos[1] = j;
                 }
             }
         }
-        return false;
+        return piece.isPinned(row, col, kPos, dir, this);
     }
 
     @Override
