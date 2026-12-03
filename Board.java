@@ -176,10 +176,7 @@ public class Board implements ChessBackend{
 
     @Override
     public boolean isWhiteTurn(){
-        if(turns % 2 != 0){
-            return true;
-        }
-        return false;
+        return turns % 2 != 0;
     }
 
     @Override
