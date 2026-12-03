@@ -21,7 +21,7 @@ public class Knight extends Piece{
 
     @Override
     public boolean isPinned (int row, int col, int[] kPos, int[] dir, Board board) { // relevant parts copied from Bishop and Rook
-        if (col == kPos[1] && dir[0] == 0) {// same column
+        if (col == kPos[1]) {// same column
             if (row < kPos[0]) { // above
                 for (int i = row - 1; i >= 0; i--) { // not null && not same color && a rook or queen
                     Piece p = board.getPieceAt(i, col);
@@ -37,7 +37,7 @@ public class Knight extends Piece{
                     }
                 }
             }
-        } else if (row == kPos[0] && dir[1] == 0) { // same row
+        } else if (row == kPos[0]) { // same row
             if (col < kPos[1]) { // left
                 for (int i = col - 1; i >= 0; i--) { // not null && not same color && a rook or queen
                     Piece p = board.getPieceAt(row, i);

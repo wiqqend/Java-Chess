@@ -51,7 +51,7 @@ public class Queen extends Piece {
                     }
                 }
             }
-        } else if (row - kPos[0] == col - kPos[1] && dir[0] == dir[1]) { // same diagonal, top-left to bottom-right
+        } else if (row - kPos[0] == col - kPos[1] && dir[0] != dir[1]) { // same diagonal, top-left to bottom-right
             int offset = 1;
             if (col < kPos[1]) { // above-left
                 while (row - offset >= 0 && col - offset >= 0) {
@@ -63,18 +63,18 @@ public class Queen extends Piece {
                 }
             } else { // below-right
                 while (row + offset < 8 && col + offset < 8) {
-                    Piece p = board.getPieceAt(row - offset, col - offset);
+                    Piece p = board.getPieceAt(row + offset, col + offset);
                     if (p != null) {
                         return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
                     }
                     offset++;
                 }
             } 
-        } else if (row - kPos[0] == kPos[1] - col && dir[0] + dir[1] == 0) { // same diag, top-right to bottom-left
+        } else if (row - kPos[0] == kPos[1] - col && dir[0] + dir[1] != 0) { // same diag, top-right to bottom-left
             int offset = 1;
             if (col < kPos[1]) { // below-left
                 while (row + offset < 8 && col - offset >= 0) {
-                    Piece p = board.getPieceAt(row - offset, col - offset);
+                    Piece p = board.getPieceAt(row + offset, col - offset);
                     if (p != null) {
                         return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
                     }
@@ -82,7 +82,7 @@ public class Queen extends Piece {
                 }
             } else { // above-right
                 while (row - offset >= 0 && col + offset < 8) {
-                    Piece p = board.getPieceAt(row - offset, col - offset);
+                    Piece p = board.getPieceAt(row - offset, col + offset);
                     if (p != null) {
                         return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
                     }

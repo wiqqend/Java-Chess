@@ -20,7 +20,7 @@ public class Bishop extends Piece {
 
     @Override
     public boolean isPinned (int row, int col, int[] kPos, int[] dir, Board board) {
-        if (col == kPos[1] && dir[0] == 0) {// same column
+        if (col == kPos[1]) {// same column
             if (row < kPos[0]) { // above
                 for (int i = row - 1; i >= 0; i--) { // not null && not same color && a rook or queen
                     Piece p = board.getPieceAt(i, col);
@@ -36,7 +36,7 @@ public class Bishop extends Piece {
                     }
                 }
             }
-        } else if (row == kPos[0] && dir[1] == 0) { // same row
+        } else if (row == kPos[0]) { // same row
             if (col < kPos[1]) { // left
                 for (int i = col - 1; i >= 0; i--) { // not null && not same color && a rook or queen
                     Piece p = board.getPieceAt(row, i);
@@ -52,7 +52,7 @@ public class Bishop extends Piece {
                     }
                 }
             }
-        } else if (row - kPos[0] == col - kPos[1] && dir[0] == dir[1]) { // same diagonal, top-left to bottom-right
+        } else if (row - kPos[0] == col - kPos[1] && dir[0] != dir[1]) { // same diagonal, top-left to bottom-right
             int offset = 1;
             if (col < kPos[1]) { // above-left
                 while (row - offset >= 0 && col - offset >= 0) {
@@ -64,18 +64,18 @@ public class Bishop extends Piece {
                 }
             } else { // below-right
                 while (row + offset < 8 && col + offset < 8) {
-                    Piece p = board.getPieceAt(row - offset, col - offset);
+                    Piece p = board.getPieceAt(row + offset, col + offset);
                     if (p != null) {
                         return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
                     }
                     offset++;
                 }
             } 
-        } else if (row - kPos[0] == kPos[1] - col && dir[0] != dir[1]) { // same diag, top-right to bottom-left
+        } else if (row - kPos[0] == kPos[1] - col && dir[0] == dir[1]) { // same diag, top-right to bottom-left
             int offset = 1;
             if (col < kPos[1]) { // below-left
                 while (row + offset < 8 && col - offset >= 0) {
-                    Piece p = board.getPieceAt(row - offset, col - offset);
+                    Piece p = board.getPieceAt(row + offset, col - offset);
                     if (p != null) {
                         return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
                     }
@@ -83,7 +83,7 @@ public class Bishop extends Piece {
                 }
             } else { // above-right
                 while (row - offset >= 0 && col + offset < 8) {
-                    Piece p = board.getPieceAt(row - offset, col - offset);
+                    Piece p = board.getPieceAt(row - offset, col + offset);
                     if (p != null) {
                         return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
                     }
