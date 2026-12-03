@@ -146,7 +146,7 @@ public class Board implements ChessBackend{
         if (!(piece instanceof Pawn)) {
             moveNotation += piece.getType();
         }
-        for(int[] move : piece.getMoves(this, fromRow, fromCol)){
+        for(int[] move : piece.getMoves(this, fromRow, fromCol, false)){
             if(move[0] == toRow && move[1] == toCol){
                 // castling rook movement --> king movement handled in King.java
                 if(piece instanceof King && Math.abs(toCol - fromCol) == 2){

@@ -13,8 +13,8 @@ public class King extends Piece{
     @Override
     public List<int[]> getMoves(Board board, int row, int col, boolean ignorePin) {
         List<int[]> moves = new ArrayList<>();
-        addMoves(board, row, col, NESW, false, moves);
-        addMoves(board, row, col, DIAG, false, moves);
+        addMoves(board, row, col, NESW, false, moves, false);
+        addMoves(board, row, col, DIAG, false, moves, false);
         if(!hasMoved()) {
             if ((board.getPieceAt(row, 7) instanceof Rook) && !(board.getPieceAt(row,7).hasMoved() )) {
                 if(board.getPieceAt(row, 5) == null && board.getPieceAt(row, 6) == null) {
