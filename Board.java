@@ -6,9 +6,9 @@ import java.util.List;
  * The game board
  */
 public class Board implements ChessBackend{
-    private ArrayList<Piece> whiteCaptures = new ArrayList<>();
-    private ArrayList<Piece> blackCaptures = new ArrayList<>();
-    private ArrayList<String> moves = new ArrayList<>();
+    private final ArrayList<Piece> whiteCaptures = new ArrayList<>();
+    private final ArrayList<Piece> blackCaptures = new ArrayList<>();
+    private final ArrayList<String> moves = new ArrayList<>();
     private boolean whiteCastled = false;
     private boolean blackCastled = false;
     
@@ -146,60 +146,65 @@ public class Board implements ChessBackend{
         if (!(piece instanceof Pawn)) {
             moveNotation += piece.getType();
         }
-        for(int[] move : piece.getMoves(this, fromRow, fromCol, false)){
-            if(move[0] == toRow && move[1] == toCol){
-                // castling rook movement --> king movement handled in King.java
-                if(piece instanceof King && Math.abs(toCol - fromCol) == 2){
-                    if(toCol == 6){ // kingside
-                        Piece rook = getPieceAt(fromRow, 7);
-                        piecesOnBoard[fromRow][5] = rook;
-                        piecesOnBoard[fromRow][7] = null;
-                        moveNotation = "O-O";
-                        rook.setMoved(true);
-                        if (piece.getColor() == 'w') {
-                            whiteCastled = true;
-                        } else {
-                            blackCastled = true;
-                        }
-                    } else if(toCol == 2){ // queenside
-                        Piece rook = getPieceAt(fromRow, 0);
-                        piecesOnBoard[fromRow][3] = rook;
-                        piecesOnBoard[fromRow][0] = null;
-                        moveNotation = "O-O-O";
-                        rook.setMoved(true);
-                        if (piece.getColor() == 'w') {
-                            whiteCastled = true;
-                        } else {
-                            blackCastled = true;
-                        }
+        if(piece.getMoves(this, fromRow, fromCol, false).contains(new int[]{toRow, toCol})){
+            // castling rook movement --> king movement handled in King.java
+            if(piece instanceof King && Math.abs(toCol - fromCol) == 2){
+                if(toCol == 6){ // kingside
+                    Piece rook = getPieceAt(fromRow, 7);
+                    piecesOnBoard[fromRow][5] = rook;
+                    piecesOnBoard[fromRow][7] = null;
+                    moveNotation = "O-O";
+                    rook.setMoved(true);
+                    if (piece.getColor() == 'w') {
+                        whiteCastled = true;
+                    } else {
+                        blackCastled = true;
                     }
-                    return true;
+                } else if(toCol == 2){ // queenside
+                    Piece rook = getPieceAt(fromRow, 0);
+                    piecesOnBoard[fromRow][3] = rook;
+                    piecesOnBoard[fromRow][0] = null;
+                    moveNotation = "O-O-O";
+                    rook.setMoved(true);
+                    if (piece.getColor() == 'w') {
+                        whiteCastled = true;
+                    } else {
+                        blackCastled = true;
+                    }
                 }
-                Piece captured = piecesOnBoard[toRow][toCol];
+                moves.add(moveNotation);
+                return true;
+            }
+            Piece captured = piecesOnBoard[toRow][toCol];
 
-                // en passant: the captured pawn sits beside the start square
-                if (piece instanceof Pawn && captured == null && fromCol != toCol) {
-                    captured = piecesOnBoard[fromRow][toCol];
-                    piecesOnBoard[fromRow][toCol] = null;
-                }
-
+            // en passant: the captured pawn sits beside the start square
+            if (piece instanceof Pawn && captured == null && fromCol != toCol) {
+                captured = piecesOnBoard[fromRow][toCol];
+                piecesOnBoard[fromRow][toCol] = null;
                 if (captured != null) {
                     if (piece.getColor() == 'w') {
                         whiteCaptures.add(captured);
                     } else {
                         blackCaptures.add(captured);
                     }
-                    moveNotation += 'x';
+                moveNotation = fromRow + 'x' + notation[toRow][toCol];
+                moves.add(moveNotation);
                 }
-
                 piecesOnBoard[toRow][toCol] = piece;
                 piecesOnBoard[fromRow][fromCol] = null;
                 piece.setMoved(true);
-
                 // update the target after the capture is handled
                 clearEnPassantTarget();
                 if (piece instanceof Pawn && Math.abs(toRow - fromRow) == 2) {
                     setEnPassantTarget((fromRow + toRow) / 2, fromCol);
+                }
+                return true;
+            }
+            if (captured != null) {
+                if (piece.getColor() == 'w') {
+                    whiteCaptures.add(captured);
+                } else {
+                    blackCaptures.add(captured);
                 }
                 moveNotation += 'x';
             }
