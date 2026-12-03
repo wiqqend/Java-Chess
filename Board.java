@@ -154,7 +154,7 @@ public class Board implements ChessBackend{
                         Piece rook = getPieceAt(fromRow, 7);
                         piecesOnBoard[fromRow][5] = rook;
                         piecesOnBoard[fromRow][7] = null;
-                        moveNotation += "O-O";
+                        moveNotation = "O-O";
                         rook.setMoved(true);
                         if (piece.getColor() == 'w') {
                             whiteCastled = true;
@@ -165,7 +165,7 @@ public class Board implements ChessBackend{
                         Piece rook = getPieceAt(fromRow, 0);
                         piecesOnBoard[fromRow][3] = rook;
                         piecesOnBoard[fromRow][0] = null;
-                        moveNotation += "O-O-O";
+                        moveNotation = "O-O-O";
                         rook.setMoved(true);
                         if (piece.getColor() == 'w') {
                             whiteCastled = true;
@@ -173,6 +173,7 @@ public class Board implements ChessBackend{
                             blackCastled = true;
                         }
                     }
+                    return true;
                 }
                 Piece captured = piecesOnBoard[toRow][toCol];
 
