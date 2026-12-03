@@ -173,7 +173,6 @@ public class Board implements ChessBackend{
                 moves.add(moveNotation);
                 return true;
             }
-            return false;
         }
         return false;
     }
@@ -215,6 +214,11 @@ public class Board implements ChessBackend{
      */
     public boolean isPinned (int row, int col, int[] dir) {
         Piece piece = getPieceAt(row, col);
+        int[] kPos = getKPos(piece);
+        return piece.isPinned(row, col, kPos, dir, this);
+    }
+
+    public int[] getKPos (Piece piece) {
         int[] kPos = new int[2];
         for (int i = 0; i < piecesOnBoard.length; i++) {
             for (int j = 0; j < piecesOnBoard[i].length; j++) {
@@ -223,7 +227,7 @@ public class Board implements ChessBackend{
                 }
             }
         }
-        return piece.isPinned(row, col, kPos, dir, this);
+        return kPos;
     }
 
     @Override
