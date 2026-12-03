@@ -20,8 +20,6 @@ public class Board implements ChessBackend{
     public boolean isEnPassantTarget(int row, int col) {
         return enPassantTarget != null && enPassantTarget[0] == row && enPassantTarget[1] == col;
     }
-   
-    
 
     public int turns = 1;
 

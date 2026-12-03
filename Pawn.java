@@ -55,80 +55,82 @@ public class Pawn extends Piece {
 
     @Override
     public boolean isPinned (int row, int col, int[] kPos, int[] dir, Board board) { // copies relevant sections from Bishop and Rook
-        // pawns can move UP and DIAGONAL UP
-        // or the other color is DOWN and DIAGONAL DOWN
-        if (col == kPos[1] && dir[1] != 0) {// same column and NOT MOVING STRAIGHT UP/DOWN
-            if (row < kPos[0]) { // above
-                for (int i = row - 1; i >= 0; i--) { // not null && not same color && a rook or queen
-                    Piece p = board.getPieceAt(i, col);
-                    if (p != null) {
-                        return p.getColor() != this.getColor() && (p instanceof Rook || p instanceof Queen);
+        if (canBePinned(row, col, kPos, board)) {
+            // pawns can move UP and DIAGONAL UP
+            // or the other color is DOWN and DIAGONAL DOWN
+            if (col == kPos[1] && dir[1] != 0) {// same column and NOT MOVING STRAIGHT UP/DOWN
+                if (row < kPos[0]) { // above
+                    for (int i = row - 1; i >= 0; i--) { // not null && not same color && a rook or queen
+                        Piece p = board.getPieceAt(i, col);
+                        if (p != null) {
+                            return p.getColor() != this.getColor() && (p instanceof Rook || p instanceof Queen);
+                        }
+                    }
+                } else { // can't be equal, below
+                    for (int i = row + 1; i < 8; i++) {
+                        Piece p = board.getPieceAt(i, col);
+                        if (p != null) {
+                            return p.getColor() != this.getColor() && (p instanceof Rook || p instanceof Queen);
+                        }
                     }
                 }
-            } else { // can't be equal, below
-                for (int i = row + 1; i < 8; i++) {
-                    Piece p = board.getPieceAt(i, col);
-                    if (p != null) {
-                        return p.getColor() != this.getColor() && (p instanceof Rook || p instanceof Queen);
+            } else if (row == kPos[0]) { // same row, no need to check for dir bc pawns cannot move straight left/right
+                if (col < kPos[1]) { // left
+                    for (int i = col - 1; i >= 0; i--) { // not null && not same color && a rook or queen
+                        Piece p = board.getPieceAt(row, i);
+                        if (p != null) {
+                            return p.getColor() != this.getColor() && (p instanceof Rook || p instanceof Queen);
+                        }
+                    }
+                } else { // can't be equal, right
+                    for (int i = col + 1; i < 8; i++) {
+                        Piece p = board.getPieceAt(row, i);
+                        if (p != null) {
+                            return p.getColor() != this.getColor() && (p instanceof Rook || p instanceof Queen);
+                        }
                     }
                 }
-            }
-        } else if (row == kPos[0]) { // same row, no need to check for dir bc pawns cannot move straight left/right
-            if (col < kPos[1]) { // left
-                for (int i = col - 1; i >= 0; i--) { // not null && not same color && a rook or queen
-                    Piece p = board.getPieceAt(row, i);
-                    if (p != null) {
-                        return p.getColor() != this.getColor() && (p instanceof Rook || p instanceof Queen);
+            } else if (row - kPos[0] == col - kPos[1] && dir[0] != dir[1]) { // same diagonal, top-left to bottom-right and not moving along it
+                int offset = 1;
+                if (col < kPos[1]) { // above-left
+                    while (row - offset >= 0 && col - offset >= 0) {
+                        Piece p = board.getPieceAt(row - offset, col - offset);
+                        if (p != null) {
+                            System.out.println("pawn sees " + p.getCode() + " " + dir[0] + " " + dir[1]);
+                            return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
+                        }
+                        offset++;
                     }
-                }
-            } else { // can't be equal, right
-                for (int i = col + 1; i < 8; i++) {
-                    Piece p = board.getPieceAt(row, i);
-                    if (p != null) {
-                        return p.getColor() != this.getColor() && (p instanceof Rook || p instanceof Queen);
+                } else { // below-right
+                    while (row + offset < 8 && col + offset < 8) {
+                        Piece p = board.getPieceAt(row + offset, col + offset);
+                        if (p != null) {
+                            System.out.println("pawn sees " + p.getCode() + " " + dir[0] + " " + dir[1]);
+                            return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
+                        }
+                        offset++;
                     }
-                }
-            }
-        } else if (row - kPos[0] == col - kPos[1] && dir[0] != dir[1]) { // same diagonal, top-left to bottom-right and not moving along it
-            int offset = 1;
-            if (col < kPos[1]) { // above-left
-                while (row - offset >= 0 && col - offset >= 0) {
-                    Piece p = board.getPieceAt(row - offset, col - offset);
-                    if (p != null) {
-                        System.out.println("pawn sees " + p.getCode() + " " + dir[0] + " " + dir[1]);
-                        return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
+                } 
+            } else if (row - kPos[0] == kPos[1] - col && dir[0] + dir[1] != 0) { // same diag, top-right to bottom-left
+                int offset = 1;
+                if (col < kPos[1]) { // below-left
+                    while (row + offset < 8 && col - offset >= 0) {
+                        Piece p = board.getPieceAt(row + offset, col - offset);
+                        if (p != null) {
+                            System.out.println("pawn sees " + p.getCode() + " " + dir[0] + " " + dir[1]);
+                            return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
+                        }
+                        offset++;
                     }
-                    offset++;
-                }
-            } else { // below-right
-                while (row + offset < 8 && col + offset < 8) {
-                    Piece p = board.getPieceAt(row + offset, col + offset);
-                    if (p != null) {
-                        System.out.println("pawn sees " + p.getCode() + " " + dir[0] + " " + dir[1]);
-                        return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
+                } else { // above-right
+                    while (row - offset >= 0 && col + offset < 8) {
+                        Piece p = board.getPieceAt(row - offset, col + offset);
+                        if (p != null) {
+                            System.out.println("pawn sees " + p.getCode() + " " + dir[0] + " " + dir[1]);
+                            return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
+                        }
+                        offset++;
                     }
-                    offset++;
-                }
-            } 
-        } else if (row - kPos[0] == kPos[1] - col && dir[0] + dir[1] != 0) { // same diag, top-right to bottom-left
-            int offset = 1;
-            if (col < kPos[1]) { // below-left
-                while (row + offset < 8 && col - offset >= 0) {
-                    Piece p = board.getPieceAt(row + offset, col - offset);
-                    if (p != null) {
-                        System.out.println("pawn sees " + p.getCode() + " " + dir[0] + " " + dir[1]);
-                        return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
-                    }
-                    offset++;
-                }
-            } else { // above-right
-                while (row - offset >= 0 && col + offset < 8) {
-                    Piece p = board.getPieceAt(row - offset, col + offset);
-                    if (p != null) {
-                        System.out.println("pawn sees " + p.getCode() + " " + dir[0] + " " + dir[1]);
-                        return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
-                    }
-                    offset++;
                 }
             }
         }

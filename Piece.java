@@ -140,4 +140,75 @@ public abstract class Piece {
      * @return if pinned
      */
     public abstract boolean isPinned (int row, int col, int[] kPos, int[] dir, Board board);
+
+    /**
+     * Check to see if pinning the piece is even possible (piece can see the king on one straightaway, nothing in between)
+     * @param row coords of piece
+     * @param col corrds of piece
+     * @param kPos pos of king
+     * @param board the board with positions of all the other pieces
+     * @return if the piece can be pinned
+     */
+    public boolean canBePinned (int row, int col, int[] kPos, Board board) {
+        if (row == kPos[0]) { // same row, left/right
+            if (col < kPos[1]) { // to the left of the king
+                for (int i = col + 1; i <= kPos[1]; i++) { // piece a1, king e1 -> b1, c1, d1, e1
+                    if (board.getPieceAt(row, i) != null) {
+                        return board.getPieceAt(row, i).getCode().equals(this.color + "K");
+                    }
+                }
+            } else { // to the right of the king
+                for (int i = col - 1; i >= kPos[1]; i--) { // piece h1, king e1 -> g1, f1, e1
+                    if (board.getPieceAt(row, i) != null) {
+                        return board.getPieceAt(row, i).getCode().equals(this.color + "K");
+                    }
+                }
+            }
+        } else if (col == kPos[1]) { // same column, up/down
+            if (row < kPos[0]) { // above the king
+                for (int i = row + 1; i <= kPos[0]; i++) {
+                    if (board.getPieceAt(i, col) != null) {
+                        return board.getPieceAt(i, col).getCode().equals(this.color + "K");
+                    }
+                }
+            } else { // below the king
+                for (int i = row - 1; i >= kPos[0]; i--) {
+                    if (board.getPieceAt(i, col) != null) {
+                        return board.getPieceAt(i, col).getCode().equals(this.color + "K");
+                    }
+                }
+            }
+        } else if (row - kPos[0] == col - kPos[1]) { // same diagonal, top-left to bottom-right
+            int offset = 1;
+            if (row < kPos[0]) { // above left
+                while (row - offset >= 0 && col - offset >= 0) {
+                    if (board.getPieceAt(row - offset, col - offset) != null) {
+                        return board.getPieceAt(row - offset, col - offset).getCode().equals(this.color + "K");
+                    }
+                }
+            } else { // below right
+                while (row + offset < 8 && col + offset < 8) {
+                    if (board.getPieceAt(row + offset, col + offset) != null) {
+                        return board.getPieceAt(row + offset, col + offset).getCode().equals(this.color + "K");
+                    }
+                }
+            }
+        } else if (row - kPos[0] == kPos[1] - col) { // the other diagonal, top-right to bottom-left
+            int offset = 1;
+            if (row < kPos[0]) { // above right
+                while (row - offset >= 0 && col + offset < 8) {
+                    if (board.getPieceAt(row - offset, col + offset) != null) {
+                        return board.getPieceAt(row - offset, col + offset).getCode().equals(this.color + "K");
+                    }
+                }
+            } else { // below left
+                while (row + offset < 8 && col - offset >= 0) {
+                    if (board.getPieceAt(row + offset, col - offset) != null) {
+                        return board.getPieceAt(row + offset, col - offset).getCode().equals(this.color + "K");
+                    }
+                }
+            }
+        }
+        return false;
+    }
 }
