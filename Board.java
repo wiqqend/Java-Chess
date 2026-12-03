@@ -9,6 +9,8 @@ public class Board implements ChessBackend{
     private ArrayList<Piece> whiteCaptures = new ArrayList<>();
     private ArrayList<Piece> blackCaptures = new ArrayList<>();
     private ArrayList<String> moves = new ArrayList<>();
+    private boolean whiteCastled = false;
+    private boolean blackCastled = false;
     
     public int[] enPassantTarget = null; // [row, col] of the square that can be captured en passant, or null if none
     public void setEnPassantTarget(int row, int col) {
@@ -142,6 +144,32 @@ public class Board implements ChessBackend{
         }
         for(int[] move : piece.getMoves(this, fromRow, fromCol)){
             if(move[0] == toRow && move[1] == toCol){
+                // castling rook movement --> king movement handled in King.java
+                if(piece instanceof King && Math.abs(toCol - fromCol) == 2){
+                    if(toCol == 6){ // kingside
+                        Piece rook = getPieceAt(fromRow, 7);
+                        piecesOnBoard[fromRow][5] = rook;
+                        piecesOnBoard[fromRow][7] = null;
+                        moveNotation += "O-O";
+                        rook.setMoved(true);
+                        if (piece.getColor() == 'w') {
+                            whiteCastled = true;
+                        } else {
+                            blackCastled = true;
+                        }
+                    } else if(toCol == 2){ // queenside
+                        Piece rook = getPieceAt(fromRow, 0);
+                        piecesOnBoard[fromRow][3] = rook;
+                        piecesOnBoard[fromRow][0] = null;
+                        moveNotation += "O-O-O";
+                        rook.setMoved(true);
+                        if (piece.getColor() == 'w') {
+                            whiteCastled = true;
+                        } else {
+                            blackCastled = true;
+                        }
+                    }
+                }
                 Piece captured = piecesOnBoard[toRow][toCol];
 
                 // en passant: the captured pawn sits beside the start square
