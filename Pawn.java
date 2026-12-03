@@ -50,16 +50,6 @@ public class Pawn extends Piece {
             }
         }
         
-        
-        /*
-    In Pawn.java
-
-Remove the two handleEnPassantCapture calls from getMoves. This method only lists moves. Other code calls it to test moves, so it must not change the board.
-Keep only one en passant check per side. Right now isEnPassantTarget and isEnPassantCapture both add the same move, so you get duplicates.
-Make the pawn check that the capture is legal for its own color. A white pawn should not capture the square skipped by another white pawn. The target must belong to an enemy pawn's move.
-Delete the big comment block. It is only noise now.
-    }*/
-        
         return moves;
     }
 
