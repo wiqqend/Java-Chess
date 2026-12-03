@@ -49,7 +49,7 @@ public class Rook extends Piece {
                     }
                 }
             }
-        } else if (row - kPos[0] == col - kPos[1]) { // same diagonal
+        } else if (row - kPos[0] == col - kPos[1]) { // same diagonal, top-left to bottom-right
             int offset = 1;
             if (row < kPos[0]) { // above
                 if (col < kPos[1]) { // above-left
@@ -60,16 +60,16 @@ public class Rook extends Piece {
                         }
                         offset++;
                     }
-                } else { // above-right
-                    while (row - offset >= 0 && col + offset < 8) {
+                } else { // below-right
+                    while (row + offset < 8 && col + offset < 8) {
                         Piece p = board.getPieceAt(row - offset, col - offset);
                         if (p != null) {
                             return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
                         }
                         offset++;
                     }
-                }
-            } else { // below
+                } 
+            } else if (row - kPos[0] == kPos[1] - col) { // same diag, top-right to bottom-left
                 if (col < kPos[1]) { // below-left
                     while (row + offset < 8 && col - offset >= 0) {
                         Piece p = board.getPieceAt(row - offset, col - offset);
@@ -78,8 +78,8 @@ public class Rook extends Piece {
                         }
                         offset++;
                     }
-                } else { // below-right
-                    while (row + offset < 8 && col + offset < 8) {
+                } else { // above-right
+                    while (row - offset >= 0 && col + offset < 8) {
                         Piece p = board.getPieceAt(row - offset, col - offset);
                         if (p != null) {
                             return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
