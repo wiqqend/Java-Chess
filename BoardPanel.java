@@ -1,12 +1,11 @@
 // All of this code was made with the help of Claude as we havent learned javax.swing
 
 import java.awt.*;
-import javax.swing.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.image.CropImageFilter;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.*;
 
 
 /**
