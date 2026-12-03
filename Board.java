@@ -99,7 +99,7 @@ public class Board implements ChessBackend{
                             // this code will run if there is a move that can be played, ignoring king safety
                             for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
                                 Board temp = this.copy();
-                                temp.makeMove(i, j, k[0], k[1], true, 'R');
+                                temp.makeMove(i, j, k[0], k[1], 'R');
                                 if (!temp.isCheck()) { // only if the move stopped check
                                     return true;
                                 }
@@ -129,7 +129,7 @@ public class Board implements ChessBackend{
     }
 
     @Override
-    public boolean makeMove(int fromRow, int fromCol, int toRow, int toCol, boolean isTest, char promotion){
+    public boolean makeMove(int fromRow, int fromCol, int toRow, int toCol, char promotion){
         Piece piece = getPieceAt(fromRow, fromCol);
         if(piece == null){
             return false;
@@ -175,6 +175,7 @@ public class Board implements ChessBackend{
             }
             return false;
         }
+        return false;
     }
 
     @Override
