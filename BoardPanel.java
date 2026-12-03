@@ -38,7 +38,7 @@ public class BoardPanel extends JPanel {
     private void select(int row, int col){
         selectedRow = row;
         selectedCol = col;
-        legalMoves = board.getPieceAt(row, col).getMoves(board, row, col);
+        legalMoves = board.getPieceAt(row, col).getMoves(board, row, col, false);
     }
 
     private void clearSelection(){
@@ -76,11 +76,12 @@ public class BoardPanel extends JPanel {
         Piece clicked = board.getPieceAt(row, col);
 
         if (selectedRow == -1){
-            if(clicked != null){
+            if(clicked != null && clicked.isWhite() == board.isWhiteTurn()){
                 select(row, col);
             }
         }else{
             Piece selected = board.getPieceAt(selectedRow, selectedCol);
+
             boolean sameSquare = (row == selectedRow && col == selectedCol);
             boolean ownPiece = (clicked != null && clicked.getColor() == selected.getColor());
 
@@ -92,6 +93,7 @@ public class BoardPanel extends JPanel {
                 int fromRow = selectedRow;
                 int fromCol = selectedCol;
                 clearSelection();
+                
                 board.makeMove(fromRow, fromCol, row, col, ' ');
             }
         }

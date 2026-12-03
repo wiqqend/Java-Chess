@@ -11,7 +11,7 @@ public class King extends Piece{
 
 
     @Override
-    public List<int[]> getMoves(Board board, int row, int col) {
+    public List<int[]> getMoves(Board board, int row, int col, boolean ignorePin) {
         List<int[]> moves = new ArrayList<>();
         addMoves(board, row, col, NESW, false, moves);
         addMoves(board, row, col, DIAG, false, moves);
@@ -35,6 +35,24 @@ public class King extends Piece{
     }
         
 
+
+    /**
+     * check if a square is targetted by any piece of the opposing color
+     * @param row coords of square
+     * @param col coords of square
+     * @param board all the other pieces
+     * @return if the square is controlled
+     */
+    public boolean isTargetted (int row, int col, Board board) {
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 8; j++) {
+                if (board.getPieceAt(i, j).getColor() != this.color && board.getPieceAt(i, j).getMoves(board, i, j, true).contains(new int[]{row, col})) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 
     @Override
     public boolean isPinned (int row, int col, int[] kPos, int[] dir, Board board) {
