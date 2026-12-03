@@ -10,11 +10,22 @@ public class King extends Piece{
     }
 
     @Override
-    public List<int[]> getMoves(Board board, int row, int col) {
+    public List<int[]> getMoves(Board board, int row, int col, boolean ignorePin) {
         List<int[]> moves = new ArrayList<>();
-        addMoves(board, row, col, NESW, false, moves);
-        addMoves(board, row, col, DIAG, false, moves);
+        addMoves(board, row, col, NESW, false, moves, ignorePin);
+        addMoves(board, row, col, DIAG, false, moves, ignorePin);
         return moves;
+    }
+
+    public boolean isTargetted (int row, int col, Board board) {
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 8; j++) {
+                if (board.getPieceAt(i, j).getColor() != this.color && board.getPieceAt(i, j).getMoves(board, i, j, true).contains(new int[]{row, col})) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     @Override

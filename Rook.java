@@ -9,9 +9,9 @@ public class Rook extends Piece {
         return 'R';
     }
     @Override 
-    public List<int[]> getMoves(Board board, int row, int col) {
+    public List<int[]> getMoves(Board board, int row, int col, boolean ignorePin) {
         List<int[]> moves = new ArrayList<>();
-        addMoves(board, row, col, NESW, true, moves);
+        addMoves(board, row, col, NESW, true, moves, ignorePin);
         return moves;
     }
 

@@ -38,7 +38,7 @@ public class BoardPanel extends JPanel {
     private void select(int row, int col){
         selectedRow = row;
         selectedCol = col;
-        legalMoves = board.getPieceAt(row, col).getMoves(board, row, col);
+        legalMoves = board.getPieceAt(row, col).getMoves(board, row, col, false);
     }
 
     private void clearSelection(){

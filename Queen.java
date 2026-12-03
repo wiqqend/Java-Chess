@@ -10,10 +10,10 @@ public class Queen extends Piece {
         return 'Q';
     }
     @Override
-    public List<int[]> getMoves(Board board, int row, int col) {
+    public List<int[]> getMoves(Board board, int row, int col, boolean ignorePin) {
         List<int[]> moves = new ArrayList<>();
-        addMoves(board, row, col, NESW, true, moves);
-        addMoves(board, row, col, DIAG, true, moves);
+        addMoves(board, row, col, NESW, true, moves, ignorePin);
+        addMoves(board, row, col, DIAG, true, moves, ignorePin);
         return moves;
     }
 
