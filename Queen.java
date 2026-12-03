@@ -19,7 +19,7 @@ public class Queen extends Piece {
 
     @Override
     public boolean isPinned (int row, int col, int[] kPos, int[] dir, Board board) { // copies relevant sections from Bishop and Rook
-        if (col == kPos[1] && dir[0] == 0) {// same column and moving left/right
+        if (col == kPos[1] && dir[1] != 0) {// same column and not moving up/down
             if (row < kPos[0]) { // above
                 for (int i = row - 1; i >= 0; i--) { // not null && not same color && a rook or queen
                     Piece p = board.getPieceAt(i, col);
@@ -35,12 +35,11 @@ public class Queen extends Piece {
                     }
                 }
             }
-        } else if (row == kPos[0] && dir[1] == 0) { // same row and moving up/down
+        } else if (row == kPos[0] && dir[0] != 0) { // same row and not moving left/right
             if (col < kPos[1]) { // left
                 for (int i = col - 1; i >= 0; i--) { // not null && not same color && a rook or queen
                     Piece p = board.getPieceAt(row, i);
                     if (p != null) {
-                        System.out.println("queen pinned by " + p.getType() + " " + row + " " + i);
                         return p.getColor() != this.getColor() && (p instanceof Rook || p instanceof Queen);
                     }
                 }
@@ -48,7 +47,6 @@ public class Queen extends Piece {
                 for (int i = col + 1; i < 8; i++) {
                     Piece p = board.getPieceAt(row, i);
                     if (p != null) {
-                        System.out.println("queen pinned by " + p.getType() + " " + row + " " + i);
                         return p.getColor() != this.getColor() && (p instanceof Rook || p instanceof Queen);
                     }
                 }
@@ -72,7 +70,7 @@ public class Queen extends Piece {
                     offset++;
                 }
             } 
-        } else if (row - kPos[0] == kPos[1] - col && dir[0] != dir[1]) { // same diag, top-right to bottom-left
+        } else if (row - kPos[0] == kPos[1] - col && dir[0] + dir[1] == 0) { // same diag, top-right to bottom-left
             int offset = 1;
             if (col < kPos[1]) { // below-left
                 while (row + offset < 8 && col - offset >= 0) {

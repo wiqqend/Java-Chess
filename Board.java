@@ -173,7 +173,6 @@ public class Board implements ChessBackend{
                 moves.add(moveNotation);
                 return true;
             }
-            return false;
         }
         return false;
     }

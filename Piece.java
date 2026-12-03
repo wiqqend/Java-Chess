@@ -111,7 +111,7 @@ public abstract class Piece {
             while(newRow >= 0 && newRow < 8 && newCol >= 0 && newCol < 8){
                 Piece target = board.getPieceAt(newRow, newCol);
                 // now check for a pin
-                if (board.isPinned(row, col, dir)) {
+                if (!board.isPinned(row, col, dir)) {
                     if(target == null){
                         moves.add(new int[]{newRow, newCol});
                     } else {
