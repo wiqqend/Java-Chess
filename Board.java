@@ -162,6 +162,9 @@ public class Board implements ChessBackend{
                     } else {
                         blackCaptures.add(captured);
                     }
+                    if(piece instanceof Pawn){
+                        moveNotation += notation[fromRow][fromCol].charAt(0);
+                    }
                     moveNotation += 'x';
                 }
 

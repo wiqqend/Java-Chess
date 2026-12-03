@@ -73,6 +73,21 @@ public abstract class Piece {
      * get the piece code like wP
      * @return code
      */
+
+    /**
+     * get point values of pieces and return them
+     * @return
+     */
+    public int getValue() {
+        return switch (getType()){
+            case 'P' -> 1;
+            case 'N', 'B' -> 3;
+            case 'R' -> 5;
+            case 'Q' -> 9;
+            default -> 0;
+        };
+    }
+
     public String getCode() {
         return "" + color + getType();
     }
