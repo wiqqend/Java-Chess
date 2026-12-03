@@ -192,7 +192,7 @@ public class Board implements ChessBackend{
         int[] kPos = new int[2];
         for (int i = 0; i < piecesOnBoard.length; i++) {
             for (int j = 0; j < piecesOnBoard[i].length; j++) {
-                if (getPieceAt(i, j).getCode().equals(piece.getColor() + "K")) {
+                if (getPieceAt(i, j) != null && getPieceAt(i, j).getCode().equals(piece.getColor() + "K")) {
                     kPos[0] = i; kPos[1] = j;
                 }
             }
