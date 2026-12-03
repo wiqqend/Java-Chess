@@ -20,8 +20,6 @@ public class Board implements ChessBackend{
     public boolean isEnPassantTarget(int row, int col) {
         return enPassantTarget != null && enPassantTarget[0] == row && enPassantTarget[1] == col;
     }
-   
-    
 
     private final String[][] notation = {
         {"a8", "b8", "c8", "d8", "e8", "f8", "g8", "h8"},
