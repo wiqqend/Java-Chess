@@ -17,6 +17,13 @@ public class King extends Piece{
         return moves;
     }
 
+    /**
+     * check if a square is targetted by any piece of the opposing color
+     * @param row coords of square
+     * @param col coords of square
+     * @param board all the other pieces
+     * @return if the square is controlled
+     */
     public boolean isTargetted (int row, int col, Board board) {
         for (int i = 0; i < 8; i++) {
             for (int j = 0; j < 8; j++) {
