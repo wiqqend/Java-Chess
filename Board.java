@@ -23,6 +23,8 @@ public class Board implements ChessBackend{
    
     
 
+    public int turns = 1;
+
     private final String[][] notation = {
         {"a8", "b8", "c8", "d8", "e8", "f8", "g8", "h8"},
         {"a7", "b7", "c7", "d7", "e7", "f7", "g7", "h7"}, 
@@ -135,6 +137,10 @@ public class Board implements ChessBackend{
             return false;
         }
 
+        if(piece.isWhite() != isWhiteTurn()){
+            return false;
+        }
+
         // implement logic to filter through move options until it gets the proper one then makes changes on board
         String moveNotation = "";
         if (!(piece instanceof Pawn)) {
@@ -171,6 +177,7 @@ public class Board implements ChessBackend{
 
                 moveNotation += notation[toRow][toCol];
                 moves.add(moveNotation);
+                turns++;
                 return true;
             }
         }
@@ -179,6 +186,9 @@ public class Board implements ChessBackend{
 
     @Override
     public boolean isWhiteTurn(){
+        if(turns % 2 != 0){
+            return true;
+        }
         return false;
     }
 
