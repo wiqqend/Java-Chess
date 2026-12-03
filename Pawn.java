@@ -12,7 +12,7 @@ public class Pawn extends Piece {
     }
     
     @Override 
-    public List<int[]> getMoves(Board board, int row, int col) {
+    public List<int[]> getMoves(Board board, int row, int col, boolean ignorePin) {
         List<int[]> moves = new ArrayList<>();
         
         // get a direction based on white or black
@@ -20,7 +20,7 @@ public class Pawn extends Piece {
         int newRow = row + direction;
 
         if(newRow >= 0 && newRow < 8 && board.getPieceAt(newRow, col) == null){
-            if (!isPinned(row, col, board.getKPos(this), new int[]{direction, 0}, board)) {
+            if (!isPinned(row, col, board.getKPos(this), new int[]{direction, 0}, board) || ignorePin) {
                 moves.add(new int[]{newRow, col});
 
                 int twoAhead = newRow + direction;
@@ -32,19 +32,19 @@ public class Pawn extends Piece {
 
         // offers capture if piece is top left
         if(newRow >= 0 && newRow < 8 && (col-1) >= 0 && (col-1) < 8 && (board.getPieceAt(newRow, (col-1)) != null && board.getPieceAt(newRow, (col-1)).getColor() != this.getColor())){
-            if (!isPinned(row, col, board.getKPos(this), new int[]{direction, -1}, board)) moves.add(new int[]{newRow, (col-1)});
+            if (!isPinned(row, col, board.getKPos(this), new int[]{direction, -1}, board) || ignorePin) moves.add(new int[]{newRow, (col-1)});
         }
 
         // offers capture if piece is top right
         if(newRow >= 0 && newRow < 8 && (col+1) >= 0 && (col+1) < 8 && (board.getPieceAt(newRow, (col+1)) != null && board.getPieceAt(newRow, (col+1)).getColor() != this.getColor())){
-            if (!isPinned(row, col, board.getKPos(this), new int[]{direction, 1}, board)) moves.add(new int[]{newRow, (col+1)});
+            if (!isPinned(row, col, board.getKPos(this), new int[]{direction, 1}, board) || ignorePin) moves.add(new int[]{newRow, (col+1)});
         }  
         // en passant
         for (int i = -1; i <= 1; i += 2) {
             int c = col + i;
             if (c >= 0 && c < 8 && board.isEnPassantTarget(newRow, c)) {
                 Piece beside = board.getPieceAt(row, c);
-                if (beside instanceof Pawn && beside.getColor() != getColor() && !isPinned(row, col, board.getKPos(this), new int[]{direction, c - col}, board)) {
+                if (beside instanceof Pawn && beside.getColor() != getColor() && (!isPinned(row, col, board.getKPos(this), new int[]{direction, c - col}, board) || ignorePin)) {
                     moves.add(new int[]{newRow, c});
                 }
             }

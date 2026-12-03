@@ -81,9 +81,10 @@ public abstract class Piece {
      * @param board Board state
      * @param row rank coord
      * @param col file coord
+     * @param ignorePin whether or not to ignore pins
      * @return the possible moves
      */
-    public abstract List<int[]> getMoves(Board board, int row, int col);
+    public abstract List<int[]> getMoves(Board board, int row, int col, boolean ignorePin);
 
     /**
      * make a copy of the piece, for encapsulation
@@ -102,8 +103,9 @@ public abstract class Piece {
      * @param directions which directions can move in?
      * @param slide if the piece can slide?
      * @param moves list of moves to add to
+     * @param ignorePin whether or not to ignore pins
      */
-    protected void addMoves(Board board, int row, int col, int[][] directions, boolean slide, List<int[]> moves){
+    protected void addMoves(Board board, int row, int col, int[][] directions, boolean slide, List<int[]> moves, boolean ignorePin){
         // Implementation for adding moves based on the piece's movement rules
         for(int[] dir : directions){
             int newRow = row + dir[0];
@@ -111,7 +113,7 @@ public abstract class Piece {
             while(newRow >= 0 && newRow < 8 && newCol >= 0 && newCol < 8){
                 Piece target = board.getPieceAt(newRow, newCol);
                 // now check for a pin
-                if (!board.isPinned(row, col, dir)) {
+                if (!board.isPinned(row, col, dir) || ignorePin) {
                     if(target == null){
                         moves.add(new int[]{newRow, newCol});
                     } else {

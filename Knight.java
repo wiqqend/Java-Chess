@@ -13,9 +13,9 @@ public class Knight extends Piece{
         return 'N';
     }
     @Override 
-    public List<int[]> getMoves(Board board, int row, int col) {
+    public List<int[]> getMoves(Board board, int row, int col, boolean ignorePin) {
         List<int[]> moves = new ArrayList<>();
-        addMoves(board, row, col, JUMPS, false, moves);
+        addMoves(board, row, col, JUMPS, false, moves, ignorePin);
         return moves;
     }
 

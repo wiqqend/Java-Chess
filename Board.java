@@ -94,10 +94,10 @@ public class Board implements ChessBackend{
             for (int i = 0; i < piecesOnBoard.length; i++) {
                 for (int j = 0; j < piecesOnBoard[i].length; j++) {
                     if (piecesOnBoard[i][j] != null) { // prerequisite condition to avoid NullPointerException
-                        if (color == piecesOnBoard[i][j].getColor() && !piecesOnBoard[i][j].getMoves(this, i, j).isEmpty()) {
+                        if (color == piecesOnBoard[i][j].getColor() && !piecesOnBoard[i][j].getMoves(this, i, j, false).isEmpty()) {
                             // check for the same color; false == false; true == true
                             // this code will run if there is a move that can be played, ignoring king safety
-                            for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
+                            for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j, false)) {
                                 Board temp = this.copy();
                                 temp.makeMove(i, j, k[0], k[1], 'R');
                                 if (!temp.isCheck()) { // only if the move stopped check
@@ -116,7 +116,7 @@ public class Board implements ChessBackend{
             for (int i = 0; i < piecesOnBoard.length; i++) {
                 for (int j = 0; j < piecesOnBoard[i].length; j++) {
                     if (piecesOnBoard[i][j] != null) { // prerequisite condition to avoid NullPointerException
-                        if (color == piecesOnBoard[i][j].getColor() && !piecesOnBoard[i][j].getMoves(this, i, j).isEmpty()) {
+                        if (color == piecesOnBoard[i][j].getColor() && !piecesOnBoard[i][j].getMoves(this, i, j, false).isEmpty()) {
                             // check for the same color; false == false; true == true
                             return true;
                         }
@@ -144,40 +144,32 @@ public class Board implements ChessBackend{
         if (!(piece instanceof Pawn)) {
             moveNotation += piece.getType();
         }
-        for(int[] move : piece.getMoves(this, fromRow, fromCol)){
-            if(move[0] == toRow && move[1] == toCol){
-                Piece captured = piecesOnBoard[toRow][toCol];
-
-                // en passant: the captured pawn sits beside the start square
-                if (piece instanceof Pawn && captured == null && fromCol != toCol) {
-                    captured = piecesOnBoard[fromRow][toCol];
-                    piecesOnBoard[fromRow][toCol] = null;
-                }
-
-                if (captured != null) {
-                    if (piece.getColor() == 'w') {
-                        whiteCaptures.add(captured);
-                    } else {
-                        blackCaptures.add(captured);
-                    }
-                    moveNotation += 'x';
-                }
-
-                piecesOnBoard[toRow][toCol] = piece;
-                piecesOnBoard[fromRow][fromCol] = null;
-                piece.setMoved(true);
-
-                // update the target after the capture is handled
-                clearEnPassantTarget();
-                if (piece instanceof Pawn && Math.abs(toRow - fromRow) == 2) {
-                    setEnPassantTarget((fromRow + toRow) / 2, fromCol);
-                }
-
-                moveNotation += notation[toRow][toCol];
-                moves.add(moveNotation);
-                turns++;
-                return true;
+        if (piece.getMoves(this, fromRow, fromCol, false).contains(new int[]{toRow, toCol})){
+            Piece captured = piecesOnBoard[toRow][toCol];
+            // en passant: the captured pawn sits beside the start square
+            if (piece instanceof Pawn && captured == null && fromCol != toCol) {
+                captured = piecesOnBoard[fromRow][toCol];
+                piecesOnBoard[fromRow][toCol] = null;
             }
+            if (captured != null) {
+                if (piece.getColor() == 'w') {
+                    whiteCaptures.add(captured);
+                } else {
+                    blackCaptures.add(captured);
+                }
+                moveNotation += 'x';
+            }
+            piecesOnBoard[toRow][toCol] = piece;
+            piecesOnBoard[fromRow][fromCol] = null;
+            piece.setMoved(true);
+            // update the target after the capture is handled
+            clearEnPassantTarget();
+            if (piece instanceof Pawn && Math.abs(toRow - fromRow) == 2) {
+                setEnPassantTarget((fromRow + toRow) / 2, fromCol);
+            }
+            moveNotation += notation[toRow][toCol];
+            moves.add(moveNotation);
+            return true;
         }
         return false;
     }
@@ -196,13 +188,13 @@ public class Board implements ChessBackend{
             for (int j = 0; j < piecesOnBoard[i].length; j++) {
                 if (piecesOnBoard[i][j] != null) {
                     if (isWhiteTurn() && !piecesOnBoard[i][j].isWhite()) { // white turn, black piece
-                        for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
+                        for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j, false)) {
                             if (piecesOnBoard[k[0]][k[1]] != null && piecesOnBoard[k[0]][k[1]].getCode().equals("wK")) {
                                 return true;
                             }
                         }
                     } else if (!isWhiteTurn() && piecesOnBoard[i][j].isWhite()) { // black turn, white piece
-                        for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j)) {
+                        for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j, false)) {
                             if (piecesOnBoard[k[0]][k[1]] != null && piecesOnBoard[k[0]][k[1]].getCode().equals("bK")) {
                                 return true;
                             }
