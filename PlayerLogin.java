@@ -59,15 +59,11 @@ public class PlayerLogin {
 public static Record resolvePlayer(Component parent, UserStats stats, String id, Record other) {
     id = id.trim();
     if (id.isEmpty() || id.contains(",")) {
-        JOptionPane.showMessageDialog(parent, "The username cannot be empty or contain commas.",
-            "Error", JOptionPane.ERROR_MESSAGE);
-        return null;
-    }
-    if (other != null && other.getId().equalsIgnoreCase(id)) {
-        JOptionPane.showMessageDialog(parent, "That user is already playing the other color.",
-            "Error", JOptionPane.ERROR_MESSAGE);
-        return null;
-    }
+    throw new InvalidPlayerException("The username cannot be empty or contain commas.");
+}
+if (other != null && other.getId().equalsIgnoreCase(id)) {
+    throw new InvalidPlayerException("That user is already playing the other color.");
+}
     Record found = stats.find(id);
     if (found != null) {
         return found;
