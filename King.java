@@ -29,7 +29,7 @@ public class King extends Piece{
         }
         // block moves that would be a check
         for (int i = 0; i < moves.size(); i++) {
-            if (!ignorePin && isTargetted(row + moves.get(i)[0], col + moves.get(i)[1], board)) {
+            if (!ignorePin && isTargetted(moves.get(i)[0], moves.get(i)[1], board)) {
                 moves.remove(i);
                 i--;
             }
