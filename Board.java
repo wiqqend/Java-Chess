@@ -6,11 +6,9 @@ import java.util.List;
  * The game board
  */
 public class Board implements ChessBackend{
-    private ArrayList<Piece> whiteCaptures = new ArrayList<>();
-    private ArrayList<Piece> blackCaptures = new ArrayList<>();
-    private ArrayList<String> moves = new ArrayList<>();
-    private boolean whiteCastled = false;
-    private boolean blackCastled = false;
+    private final ArrayList<Piece> whiteCaptures = new ArrayList<>();
+    private final ArrayList<Piece> blackCaptures = new ArrayList<>();
+    private final ArrayList<String> moves = new ArrayList<>();
     
     public int[] enPassantTarget = null; // [row, col] of the square that can be captured en passant, or null if none
     public void setEnPassantTarget(int row, int col) {
@@ -155,22 +153,12 @@ public class Board implements ChessBackend{
                         removePieceAt(fromRow, 7);
                         moveNotation = "O-O";
                         rook.setMoved(true);
-                        if (piece.getColor() == 'w') {
-                            whiteCastled = true;
-                        } else {
-                            blackCastled = true;
-                        }
                     } else if(toCol == 2){ // queenside
                         Piece rook = getPieceAt(fromRow, 0);
                         piecesOnBoard[fromRow][3] = rook;
                         removePieceAt(fromRow, 0);
                         moveNotation = "O-O-O";
                         rook.setMoved(true);
-                        if (piece.getColor() == 'w') {
-                            whiteCastled = true;
-                        } else {
-                            blackCastled = true;
-                        }
                     }
                 }
                 Piece captured = piecesOnBoard[toRow][toCol];
