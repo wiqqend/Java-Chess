@@ -16,6 +16,9 @@ public class BoardPanel extends JPanel {
     private static final Color DARK = new Color(118, 150, 86);
     private static final Color SELECTED_HIGHLIGHT = new Color(246, 246, 105, 160);
     private static final Color MOVE_HINT = new Color(0, 0, 0, 45);
+    private UserStats stats;
+    private Record whiteRecord;
+    private Record blackRecord;
 
     private int selectedRow = -1;
     private int selectedCol = -1;
@@ -155,4 +158,60 @@ public class BoardPanel extends JPanel {
             }
         }
     }
+
+    public void setStats(UserStats stats, Record whiteRecord, Record blackRecord){
+        this.stats = stats;
+        this.whiteRecord = whiteRecord;
+        this.blackRecord = blackRecord;
+    }
+
+// Dialog code written with the help of Claude as we have not learned javax.swing
+
+// returns the names for the temporary label
+public String getPlayersText() {
+    return "White: " + whiteRecord.getName() + "     Black: " + blackRecord.getName();
+}
+public void changePlayers() {
+    // text fields start with the current ids, so the user can type over them
+    JTextField whiteField = new JTextField(whiteRecord.getId(), 15);
+    JTextField blackField = new JTextField(blackRecord.getId(), 15);
+
+    Object[] content = {
+        new JLabel("Change Players"),
+        "White:", whiteField,
+        "Black:", blackField
+    };
+
+    int result = JOptionPane.showConfirmDialog(
+        this, content, "Change Players",
+        JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+
+    if (result != JOptionPane.OK_OPTION) {
+        return; // cancelled, change nothing
+    }
+
+    String whiteId = whiteField.getText().trim();
+    String blackId = blackField.getText().trim();
+
+    // both fields must hold different names
+    if (whiteId.equalsIgnoreCase(blackId)) {
+        JOptionPane.showMessageDialog(this, "Both players cannot be the same user.",
+            "Error", JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    // keep the current record if the name did not change
+    Record newWhite = whiteId.equalsIgnoreCase(whiteRecord.getId())
+        ? whiteRecord : PlayerLogin.resolvePlayer(this, stats, whiteId, null);
+    if (newWhite == null) return;
+
+    Record newBlack = blackId.equalsIgnoreCase(blackRecord.getId())
+        ? blackRecord : PlayerLogin.resolvePlayer(this, stats, blackId, newWhite);
+    if (newBlack == null) return;
+
+    // only replace the players once both names pass
+    whiteRecord = newWhite;
+    blackRecord = newBlack;
+    repaint();
+}
 }
