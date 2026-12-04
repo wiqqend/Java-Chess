@@ -1,1 +1,2 @@
-userid,username,wins,totalgames,winrate
+chandler,chandler,0,0,0.0%
+jacob,jacob,0,0,0.0%
