@@ -101,8 +101,8 @@ public class Board implements ChessBackend{
                             // check for the same color; false == false; true == true
                             // this code will run if there is a move that can be played, ignoring king safety
                             for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j, false)) {
-                                Board temp = this.copy();
-                                temp.makeMove(i, j, k[0], k[1], 'R');
+                                Board temp = this.copy();// SADLY I COULD NOT THINK OF A WAY TO DO THIS WITHOUT SIMULATING A MOVE
+                                temp.makeMove(i, j, k[0], k[1], 'R', true);
                                 if (!temp.isCheck()) { // only if the move stopped check
                                     return true;
                                 }
@@ -132,7 +132,7 @@ public class Board implements ChessBackend{
     }
 
     @Override
-    public boolean makeMove(int fromRow, int fromCol, int toRow, int toCol, char promotion){
+    public boolean makeMove(int fromRow, int fromCol, int toRow, int toCol, char promotion, boolean isSimulation){
         Piece piece = getPieceAt(fromRow, fromCol);
         if(piece == null){
             return false;
@@ -190,6 +190,9 @@ public class Board implements ChessBackend{
                     } else {
                         blackCaptures.add(captured);
                     }
+                    if (piece instanceof Pawn) {
+                        moveNotation += notation[fromRow][fromCol].charAt(0); // pawn capture is like exd6
+                    }
                     moveNotation += 'x';
                 }
 
@@ -205,7 +208,15 @@ public class Board implements ChessBackend{
                 if (!castling) {
                     moveNotation += notation[toRow][toCol];
                 }
+                if (!isSimulation) {
+                    if (isCheckmate()) {
+                        moveNotation += "#";
+                    } else if (isCheck()) {
+                        moveNotation += "+";
+                    }
+                }
                 moves.add(moveNotation);
+                if (!isSimulation) System.out.println(moveNotation);
                 turns++;
                 return true;
             }
@@ -220,26 +231,9 @@ public class Board implements ChessBackend{
 
     @Override
     public boolean isCheck(){
-        for (int i = 0; i < piecesOnBoard.length; i++) {
-            for (int j = 0; j < piecesOnBoard[i].length; j++) {
-                if (piecesOnBoard[i][j] != null) {
-                    if (isWhiteTurn() && !piecesOnBoard[i][j].isWhite()) { // white turn, black piece
-                        for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j, false)) {
-                            if (piecesOnBoard[k[0]][k[1]] != null && piecesOnBoard[k[0]][k[1]].getCode().equals("wK")) {
-                                return true;
-                            }
-                        }
-                    } else if (!isWhiteTurn() && piecesOnBoard[i][j].isWhite()) { // black turn, white piece
-                        for (int[] k: piecesOnBoard[i][j].getMoves(this, i, j, false)) {
-                            if (piecesOnBoard[k[0]][k[1]] != null && piecesOnBoard[k[0]][k[1]].getCode().equals("bK")) {
-                                return true;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        return false;
+        int[] bkPos = getKPos(new Pawn('b'));
+        int[] wkPos = getKPos(new Pawn('w'));
+        return (isWhiteTurn() && new King('b').isTargetted(bkPos[0], bkPos[1], this)) || (!isWhiteTurn() && new King('w').isTargetted(wkPos[0], wkPos[1], this));
     }
 
     /**

@@ -96,7 +96,6 @@ public class Pawn extends Piece {
                     while (row - offset >= 0 && col - offset >= 0) {
                         Piece p = board.getPieceAt(row - offset, col - offset);
                         if (p != null) {
-                            System.out.println("pawn sees " + p.getCode() + " " + dir[0] + " " + dir[1]);
                             return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
                         }
                         offset++;
@@ -105,7 +104,6 @@ public class Pawn extends Piece {
                     while (row + offset < 8 && col + offset < 8) {
                         Piece p = board.getPieceAt(row + offset, col + offset);
                         if (p != null) {
-                            System.out.println("pawn sees " + p.getCode() + " " + dir[0] + " " + dir[1]);
                             return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
                         }
                         offset++;
@@ -117,7 +115,6 @@ public class Pawn extends Piece {
                     while (row + offset < 8 && col - offset >= 0) {
                         Piece p = board.getPieceAt(row + offset, col - offset);
                         if (p != null) {
-                            System.out.println("pawn sees " + p.getCode() + " " + dir[0] + " " + dir[1]);
                             return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
                         }
                         offset++;
@@ -126,7 +123,6 @@ public class Pawn extends Piece {
                     while (row - offset >= 0 && col + offset < 8) {
                         Piece p = board.getPieceAt(row - offset, col + offset);
                         if (p != null) {
-                            System.out.println("pawn sees " + p.getCode() + " " + dir[0] + " " + dir[1]);
                             return p.getColor() != this.getColor() && (p instanceof Bishop || p instanceof Queen);
                         }
                         offset++;
