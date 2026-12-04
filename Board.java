@@ -90,6 +90,14 @@ public class Board implements ChessBackend{
     public Piece getPieceAt(int row, int col){
         return piecesOnBoard[row][col];
     }
+
+    /**
+     * Remove the piece at the pos, DANGER USE WITH CARE
+     * @param pos this pos
+     */
+    public void removePieceAt (int row, int col) {
+        piecesOnBoard[row][col] = null;
+    }
     
     @Override
     public boolean hasLegalMoves(char color){
@@ -144,7 +152,7 @@ public class Board implements ChessBackend{
                     if(toCol == 6){ // kingside
                         Piece rook = getPieceAt(fromRow, 7);
                         piecesOnBoard[fromRow][5] = rook;
-                        piecesOnBoard[fromRow][7] = null;
+                        removePieceAt(fromRow, 7);
                         moveNotation = "O-O";
                         rook.setMoved(true);
                         if (piece.getColor() == 'w') {
@@ -155,7 +163,7 @@ public class Board implements ChessBackend{
                     } else if(toCol == 2){ // queenside
                         Piece rook = getPieceAt(fromRow, 0);
                         piecesOnBoard[fromRow][3] = rook;
-                        piecesOnBoard[fromRow][0] = null;
+                        removePieceAt(fromRow, 0);
                         moveNotation = "O-O-O";
                         rook.setMoved(true);
                         if (piece.getColor() == 'w') {
@@ -170,7 +178,7 @@ public class Board implements ChessBackend{
                 // en passant: the captured pawn sits beside the start square
                 if (piece instanceof Pawn && captured == null && fromCol != toCol) {
                     captured = piecesOnBoard[fromRow][toCol];
-                    piecesOnBoard[fromRow][toCol] = null;
+                    removePieceAt(fromRow, toCol);
                 }
 
                 if (captured != null) {
@@ -186,7 +194,7 @@ public class Board implements ChessBackend{
                 }
 
                 piecesOnBoard[toRow][toCol] = piece;
-                piecesOnBoard[fromRow][fromCol] = null;
+                removePieceAt(fromRow, fromCol);
                 piece.setMoved(true);
 
                 // update the target after the capture is handled
