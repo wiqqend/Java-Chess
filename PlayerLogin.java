@@ -54,4 +54,31 @@ public class PlayerLogin {
             // if they pick No, the loop asks for a username again
         }
     }
+
+    // Validates one name, then loads or creates its record
+public static Record resolvePlayer(Component parent, UserStats stats, String id, Record other) {
+    id = id.trim();
+    if (id.isEmpty() || id.contains(",")) {
+        JOptionPane.showMessageDialog(parent, "The username cannot be empty or contain commas.",
+            "Error", JOptionPane.ERROR_MESSAGE);
+        return null;
+    }
+    if (other != null && other.getId().equalsIgnoreCase(id)) {
+        JOptionPane.showMessageDialog(parent, "That user is already playing the other color.",
+            "Error", JOptionPane.ERROR_MESSAGE);
+        return null;
+    }
+    Record found = stats.find(id);
+    if (found != null) {
+        return found;
+    }
+    int answer = JOptionPane.showConfirmDialog(parent,
+        "No user named " + id + " exists. Create it?", "New user", JOptionPane.YES_NO_OPTION);
+    if (answer == JOptionPane.YES_OPTION) {
+        Record created = stats.create(id, id);
+        stats.save();
+        return created;
+    }
+    return null;
+}
 }

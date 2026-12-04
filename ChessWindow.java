@@ -1,5 +1,7 @@
+import java.awt.BorderLayout;
+import javax.swing.JButton;
 import javax.swing.JFrame;
-
+import javax.swing.JLabel;
 /**
  * The game window
  */
@@ -11,12 +13,27 @@ public class ChessWindow extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
+        
+        // login
         UserStats stats = new UserStats("UserStats.txt");
         Record white = PlayerLogin.askForPlayer(null, stats, "White", null);
         if (white == null) System.exit(0);
         Record black = PlayerLogin.askForPlayer(null, stats, "Black", white);
         if (black == null) System.exit(0);
-        
-        add(new BoardPanel());
+
+        BoardPanel panel = new BoardPanel();
+        panel.setStats(stats, white, black);
+        add(panel); 
+
+        JLabel nameLabel = new JLabel(panel.getPlayersText());
+        add(nameLabel, BorderLayout.NORTH);
+
+        // TEMPORARY test button, delete when the sidebar exists
+        JButton testButton = new JButton("Change Players");
+        testButton.addActionListener(e -> {
+            panel.changePlayers();
+            nameLabel.setText(panel.getPlayersText()); // refresh the names
+        });
+        add(testButton, BorderLayout.SOUTH);
     }
 }
