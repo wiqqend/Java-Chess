@@ -94,7 +94,7 @@ public class BoardPanel extends JPanel {
                 int fromCol = selectedCol;
                 clearSelection();
                 
-                board.makeMove(fromRow, fromCol, row, col, ' ');
+                board.makeMove(fromRow, fromCol, row, col, ' ', false);
             }
         }
         repaint();
