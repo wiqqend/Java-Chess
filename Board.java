@@ -6,11 +6,9 @@ import java.util.List;
  * The game board
  */
 public class Board implements ChessBackend{
-    private ArrayList<Piece> whiteCaptures = new ArrayList<>();
-    private ArrayList<Piece> blackCaptures = new ArrayList<>();
-    private ArrayList<String> moves = new ArrayList<>();
-    private boolean whiteCastled = false;
-    private boolean blackCastled = false;
+    private final ArrayList<Piece> whiteCaptures = new ArrayList<>();
+    private final ArrayList<Piece> blackCaptures = new ArrayList<>();
+    private final ArrayList<String> moves = new ArrayList<>();
     
     public int[] enPassantTarget = null; // [row, col] of the square that can be captured en passant, or null if none
     public void setEnPassantTarget(int row, int col) {
@@ -92,7 +90,7 @@ public class Board implements ChessBackend{
     }
 
     /**
-     * Remove the piece at the pos, DANGER USE WITH CARE
+     * Remove the piece at the pos, DANGER USE CAREFULLY
      * @param pos this pos
      */
     public void removePieceAt (int row, int col) {
@@ -112,7 +110,7 @@ public class Board implements ChessBackend{
                         if (isCheck()) {
                             for (int[] k: pMoves) {
                                 Board temp = this.copy();// SADLY I COULD NOT THINK OF A WAY TO DO THIS WITHOUT SIMULATING A MOVE
-                                temp.makeMove(i, j, k[0], k[1], 'R', true);
+                                temp.makeMove(i, j, k[0], k[1], ' ', true);
                                 //System.out.println((temp.isWhiteTurn()) ? "white turn in the temp" : "black trun in the temp");
                                 if (!temp.isCheck()) { // only if the move stopped check
                                     return true;
@@ -155,22 +153,12 @@ public class Board implements ChessBackend{
                         removePieceAt(fromRow, 7);
                         moveNotation = "O-O";
                         rook.setMoved(true);
-                        if (piece.getColor() == 'w') {
-                            whiteCastled = true;
-                        } else {
-                            blackCastled = true;
-                        }
                     } else if(toCol == 2){ // queenside
                         Piece rook = getPieceAt(fromRow, 0);
                         piecesOnBoard[fromRow][3] = rook;
                         removePieceAt(fromRow, 0);
                         moveNotation = "O-O-O";
                         rook.setMoved(true);
-                        if (piece.getColor() == 'w') {
-                            whiteCastled = true;
-                        } else {
-                            blackCastled = true;
-                        }
                     }
                 }
                 Piece captured = piecesOnBoard[toRow][toCol];
