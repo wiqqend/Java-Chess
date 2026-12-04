@@ -92,7 +92,7 @@ public class Board implements ChessBackend{
     }
 
     /**
-     * Remove the piece at the pos, DANGER USE WITH CARE
+     * Remove the piece at the pos, DANGER USE CAREFULLY
      * @param pos this pos
      */
     public void removePieceAt (int row, int col) {
@@ -112,7 +112,7 @@ public class Board implements ChessBackend{
                         if (isCheck()) {
                             for (int[] k: pMoves) {
                                 Board temp = this.copy();// SADLY I COULD NOT THINK OF A WAY TO DO THIS WITHOUT SIMULATING A MOVE
-                                temp.makeMove(i, j, k[0], k[1], 'R', true);
+                                temp.makeMove(i, j, k[0], k[1], ' ', true);
                                 //System.out.println((temp.isWhiteTurn()) ? "white turn in the temp" : "black trun in the temp");
                                 if (!temp.isCheck()) { // only if the move stopped check
                                     return true;
