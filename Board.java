@@ -97,6 +97,9 @@ public class Board implements ChessBackend{
         piecesOnBoard[row][col] = null;
     }
     
+    public void setPieceAt (int row, int col, Piece p) {
+    piecesOnBoard[row][col] = p;
+}
     @Override
     public boolean hasLegalMoves(char color){
         // needs to check if (any moves are legal) and if (any moves stop check)

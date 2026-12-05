@@ -47,10 +47,12 @@ public class King extends Piece{
     public boolean isTargetted (int row, int col, Board board) {
         Board temp = board.copy(); // remove the King from consideration so ( Ra1 and Ka6 ) doesn't allow Ka7
         temp.removePieceAt(temp.getKPos(new Pawn(color))[0], temp.getKPos(new Pawn(color))[1]);
+        temp.setPieceAt(row, col, new Pawn(color));
+        
         for (int i = 0; i < 8; i++) {
             for (int j = 0; j < 8; j++) { // does not infinitely loop because of KING ignrorePin meaning ignoreChecks instead bc kings can never be pinned
                 Piece piece = temp.getPieceAt(i, j);
-                if (piece != null && (piece.getColor() != this.color)) {
+                if (piece != null && (piece.getColor() != this.color)) { // skips pawns because they are handled above
                     for (int[] k: piece.getMoves(temp, i, j, true)) {
                         if (k[0] == row && k[1] == col) {
                             return true;
@@ -61,7 +63,6 @@ public class King extends Piece{
         }
         return false;
     }
-
     @Override
     public boolean isPinned (int row, int col, int[] kPos, int[] dir, Board board) {
         return false;
