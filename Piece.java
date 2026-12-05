@@ -131,7 +131,7 @@ public abstract class Piece {
             }
         }
         // remove all moves that do not stop check, if in check.
-        if (board.isCheck()) {
+        if (!ignorePin && board.isCheck()) {
             for (int i = 0; i < moves.size(); i++) {
                 Board temp = board.copy();
                 temp.makeMove(row, col, moves.get(i)[0], moves.get(i)[1], ' ', true);

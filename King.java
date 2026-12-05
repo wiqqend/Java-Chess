@@ -23,7 +23,7 @@ public class King extends Piece{
             }
             if ((board.getPieceAt(row, 0) instanceof Rook) && !(board.getPieceAt(row,0).hasMoved() )) { // long
                 if(board.getPieceAt(row, 1) == null && board.getPieceAt(row, 2) == null && board.getPieceAt(row, 3) == null) {
-                    if (ignoreChecks || isTargetted(row, 3, board)) moves.add(new int[]{row, 2});
+                    if (ignoreChecks || !isTargetted(row, 3, board)) moves.add(new int[]{row, 2});
                 }
             }
         }

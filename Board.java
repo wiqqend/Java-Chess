@@ -139,7 +139,7 @@ public class Board implements ChessBackend{
 
         // implement logic to filter through move options until it gets the proper one then makes changes on board
         String moveNotation = "";
-        for(int[] move : piece.getMoves(this, fromRow, fromCol, false)){
+        for(int[] move : piece.getMoves(this, fromRow, fromCol, isSimulation)){            
             if(move[0] == toRow && move[1] == toCol){
                 boolean castling = piece instanceof King && Math.abs(toCol - fromCol) == 2;
                 if (!castling && !(piece instanceof Pawn)) {
