@@ -14,6 +14,7 @@ import java.util.List;
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
+import java.util.function.Consumer;
 
 
 // for the chess.com looking sidebar / captures bar
@@ -47,6 +48,27 @@ public class SidePanel extends JPanel{
     private int lastMoveRow = -1;
     private int lastMoveCol = -1;
     private Board board; //allows renderer to use getPieceUnicode
+    // what the buttons do, the window fills these in with the setters below
+    private Consumer<Character> onResign = color -> {}; // 'w' or 'b'
+    private Runnable onDraw = () -> {};
+    private Runnable onNewGame = () -> {};
+    private Runnable onChangePlayers = () -> {};
+
+    public void setOnResign(Consumer<Character> onResign){
+        this.onResign = onResign;
+    }
+
+    public void setOnDraw(Runnable onDraw){
+        this.onDraw = onDraw;
+    }
+
+    public void setOnNewGame(Runnable onNewGame){
+        this.onNewGame = onNewGame;
+    }
+
+    public void setOnChangePlayers(Runnable onChangePlayers){
+        this.onChangePlayers = onChangePlayers;
+    }
 
     public SidePanel(){
         setLayout(new BorderLayout(0, 8));
@@ -71,10 +93,45 @@ public class SidePanel extends JPanel{
         scroll.setBorder(BorderFactory.createLineBorder(new Color(70, 67, 63)));
         scroll.getViewport().setBackground(PANEL_BG);
 
-        add(buildCaptureRow("Black", blackCaptureLabel, blackLeadLabel), BorderLayout.NORTH);
-        add(scroll, BorderLayout.CENTER);
-        add(buildCaptureRow("White", whiteCaptureLabel, whiteLeadLabel), BorderLayout.SOUTH);
+        JButton blackResign = makeButton("Resign");
+        blackResign.addActionListener(e -> onResign.accept('b'));
+        JButton whiteResign = makeButton("Resign");
+        whiteResign.addActionListener(e -> onResign.accept('w'));
 
+        JButton drawButton = makeButton("Draw");
+        drawButton.addActionListener(e -> onDraw.run());
+        JButton newGameButton = makeButton("New Game");
+        newGameButton.addActionListener(e -> onNewGame.run());
+        JButton playersButton = makeButton("Players");
+        playersButton.addActionListener(e -> onChangePlayers.run());
+
+        JPanel controls = new JPanel(new GridLayout(1, 3, 3, 0));
+        controls.setOpaque(false);
+        controls.add(drawButton);
+        controls.add(newGameButton);
+        controls.add(playersButton);
+
+        JPanel topArea = new JPanel(new BorderLayout(0, 4));
+        topArea.setOpaque(false);
+        topArea.add(buildCaptureRow("Black", blackCaptureLabel, blackLeadLabel), BorderLayout.CENTER);
+        topArea.add(blackResign, BorderLayout.SOUTH);
+
+        JPanel bottomArea = new JPanel(new BorderLayout(0, 4));
+        bottomArea.setOpaque(false);
+        bottomArea.add(controls, BorderLayout.NORTH);
+        bottomArea.add(buildCaptureRow("White", whiteCaptureLabel, whiteLeadLabel), BorderLayout.CENTER);
+        bottomArea.add(whiteResign, BorderLayout.SOUTH);
+
+        add(topArea, BorderLayout.NORTH);
+        add(scroll, BorderLayout.CENTER);
+        add(bottomArea, BorderLayout.SOUTH);
+    }
+    private JButton makeButton(String text){
+        JButton button = new JButton(text);
+        button.setFont(new Font("SansSerif", Font.BOLD, 11));
+        button.setMargin(new Insets(2, 0, 2, 0));
+        button.setFocusable(false);
+        return button;
     }
 
     // draws each cell of the move table made with the help of Claude

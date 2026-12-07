@@ -39,6 +39,8 @@ public class BoardPanel extends JPanel {
     // runnable made with Claude
     private Runnable onMove = () -> {};
 
+    private boolean gameOver = false;
+
     public void setOnMove(Runnable onMove){
         this.onMove = onMove;
     }
@@ -66,6 +68,105 @@ public class BoardPanel extends JPanel {
         legalMoves = new ArrayList<>();
     }
 
+
+    // Made with Claude
+    private char askPromotion(){
+        String[] names = {"Queen", "Rook", "Bishop", "Knight"};
+        char[] codes = {'Q', 'R', 'B', 'N'};
+
+        int choice = JOptionPane.showOptionDialog(
+            this, "Promote your pawn to:", "Pawn Promotion",
+            JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE,
+            null, names, names[0]);
+
+        if(choice < 0){
+            return ' ';
+        }
+        return codes[choice];
+    }
+
+
+    // sets up win screen made with Claude
+private void checkGameOver(){
+    if(board.isCheckmate()){
+        // the side to move is mated, so the side that just moved wins
+        boolean whiteWon = !board.isWhiteTurn();
+        Record winner = whiteWon ? whiteRecord : blackRecord;
+        Record loser = whiteWon ? blackRecord : whiteRecord;
+        gameOver = true;
+        boolean saved = stats.recordWin(winner, loser);
+        showResult("Checkmate! " + winner.getName() + " wins.", saved);
+    }else if(board.isStalemate()){
+        gameOver = true;
+        boolean saved = stats.recordDraw(whiteRecord, blackRecord);
+        showResult("Stalemate. The game is a draw.", saved);
+    }
+}
+
+// the given side ('w' or 'b') resigns, even out of turn
+public void resign(char color){
+    if(gameOver){
+        return;
+    }
+    boolean whiteResigns = (color == 'w');
+    Record resigner = whiteResigns ? whiteRecord : blackRecord;
+    Record winner = whiteResigns ? blackRecord : whiteRecord;
+
+    int answer = JOptionPane.showConfirmDialog(
+        this, resigner.getName() + " resigns?\n" + winner.getName() + " will win.",
+        "Resign", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+    if(answer != JOptionPane.YES_OPTION){
+        return;
+    }
+
+    gameOver = true;
+    clearSelection();
+    boolean saved = stats.recordWin(winner, resigner);
+    showResult(winner.getName() + " wins by resignation.", saved);
+    repaint();
+}
+
+public void offerDraw(){
+    if(gameOver){
+        return;
+    }
+    int answer = JOptionPane.showConfirmDialog(
+        this, whiteRecord.getName() + " and " + blackRecord.getName() + ",\ndo you both agree to a draw?",
+        "Draw Offer", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+    if(answer != JOptionPane.YES_OPTION){
+        return;
+    }
+    gameOver = true;
+    clearSelection();
+    boolean saved = stats.recordDraw(whiteRecord, blackRecord);
+    showResult("Draw by agreement.", saved);
+    repaint();
+}
+
+// the win screen, shows the result and both players' updated stats
+private void showResult(String headline, boolean saved){
+    String message = headline + "\n\n" + statsLine(whiteRecord) + "\n" + statsLine(blackRecord);
+    if(!saved){
+        message += "\n\nWarning: the stats file could not be saved.";
+    }
+    JOptionPane.showMessageDialog(this, message, "Game Over", JOptionPane.INFORMATION_MESSAGE);
+}
+
+private String statsLine(Record r){
+    return String.format("%s: %d wins, %d games, %.1f%% win rate",
+        r.getName(), r.getWins(), r.getGames(), r.getWinRate());
+}
+
+public void newGame(){
+    board = new Board();
+    gameOver = false;
+    clearSelection();
+    onMove.run(); // refreshes the sidebar
+    repaint();
+}
+
+
+
     // confirm that a square is one of the selected pieces possible destinations
     private boolean isLegalMove(int row, int col){
         for(int[] move : legalMoves){
@@ -78,6 +179,9 @@ public class BoardPanel extends JPanel {
 
     // Handles the user mouse click
     private void handleClick(int x, int y){
+        if (gameOver){
+            return;
+        }
         int squareSize = Math.min(getWidth(), getHeight()) / 8;
         
         
@@ -111,11 +215,24 @@ public class BoardPanel extends JPanel {
             }else{
                 int fromRow = selectedRow;
                 int fromCol = selectedCol;
+
+                char promotion = ' ';
+                boolean isPromotion = isLegalMove(row, col) && selected instanceof Pawn && (row == 0 || row == 7);
+
+                if(isPromotion){
+                    promotion = askPromotion();
+                    if(promotion == ' '){
+                        return;
+                    }
+                }
+
                 clearSelection();
                 
-                if(board.makeMove(fromRow, fromCol, row, col, ' ', false)){
-                    onMove.run();
-                }
+                if(board.makeMove(fromRow, fromCol, row, col, promotion, false)){
+                onMove.run();
+                repaint();      // show the final position before the dialog
+                checkGameOver();
+}
             }
         }
         repaint();

@@ -197,6 +197,22 @@ public class Board implements ChessBackend{
                 removePieceAt(fromRow, fromCol);
                 piece.setMoved(true);
 
+                // swaps pawns during promotion
+                boolean promoting = piece instanceof Pawn && (toRow == 0 || toRow == 7);
+                char promoted = ' ';
+
+                if(promoting){
+                    promoted = Character.toUpperCase(promotion);
+                    // If no input is entered make a queen;
+                    if(promoted != 'Q' && promoted != 'R' && promoted != 'B' && promoted != 'N'){
+                        promoted = 'Q';
+                    }
+
+                    Piece newPiece = Piece.create(piece.getColor(), promoted);
+                    newPiece.setMoved(true);
+                    piecesOnBoard[toRow][toCol] = newPiece;
+                }
+
                 // update the target after the capture is handled
                 clearEnPassantTarget();
                 if (piece instanceof Pawn && Math.abs(toRow - fromRow) == 2) {
@@ -205,6 +221,11 @@ public class Board implements ChessBackend{
                 if (!castling) {
                     moveNotation += notation[toRow][toCol];
                 }
+
+                if(promoting){
+                    moveNotation += "=" + promoted;
+                }
+
                 if (!isSimulation) { // Claude used to debug
                     turns++;
                     if (isCheckmate()) {
