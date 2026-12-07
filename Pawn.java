@@ -49,7 +49,16 @@ public class Pawn extends Piece {
                 }
             }
         }
-        
+        if (!ignorePin) {
+            for (int i = 0; i < moves.size(); i++) {
+                Board temp = board.copy();
+                temp.makeMove(row, col, moves.get(i)[0], moves.get(i)[1], ' ', true);
+                if (temp.isCheck()) {
+                    moves.remove(i);
+                    i--;
+                }
+            }
+        }
         return moves;
     }
 
