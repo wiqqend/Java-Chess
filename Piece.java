@@ -3,7 +3,7 @@ import java.util.List;
 /**
  * Chess Piece
  */
-public abstract class Piece {
+public abstract class Piece implements Comparable<Piece>{
     protected static final int[][] NESW = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
     protected static final int[][] DIAG = {{1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
 
@@ -69,6 +69,22 @@ public abstract class Piece {
      * @return piece type
      */
     public abstract char getType();
+    
+
+    /**
+     * get point values of pieces and return them
+     * @return
+     */
+    public int getValue() {
+        return switch (getType()){
+            case 'P' -> 1;
+            case 'N', 'B' -> 3;
+            case 'R' -> 5;
+            case 'Q' -> 9;
+            default -> 0;
+        };
+    }
+
     /**
      * get the piece code like wP
      * @return code
@@ -76,6 +92,17 @@ public abstract class Piece {
     public String getCode() {
         return "" + color + getType();
     }
+
+    // compareTo Override for sorting the pieces within the capure row of the sidebar
+    @Override
+    public int compareTo(Piece other){
+        int byValue = Integer.compare(getValue(), other.getValue());
+        if(byValue != 0){
+            return byValue;
+        }
+        return Character.compare(getType(), other.getType());
+    }
+
     /**
      * given the board state, return all the moves that the piece at the corrds can do
      * @param board Board state
@@ -128,6 +155,17 @@ public abstract class Piece {
                 if(!slide) break; // if the peice doesnt slide, stop after one move.
                 newRow += dir[0];
                 newCol += dir[1];
+            }
+        }
+        // remove all moves that do not stop check, if in check.
+        if (!ignorePin && board.isCheck()) {
+            for (int i = 0; i < moves.size(); i++) {
+                Board temp = board.copy();
+                temp.makeMove(row, col, moves.get(i)[0], moves.get(i)[1], ' ', true);
+                if (temp.isCheck()) { // if the move did not stop check
+                    moves.remove(i);
+                    i--;
+                }
             }
         }
     }
