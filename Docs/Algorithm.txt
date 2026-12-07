@@ -15,4 +15,4 @@ when they are crossed from each other. The Knight captures in a L-shaped path an
 in their way. The Rook can capture horizontal and vertical directions. The Queen can move everywhere and includes captures of the Bishop and Rook. King can check horizontally, vertically,
 and diagonally but only 1 space.
 
-4. 
+4. Statistics Document
