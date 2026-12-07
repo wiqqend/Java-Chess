@@ -7,6 +7,7 @@ Naphtali Rutzky, 12/7
 Eva Pathak, 12/7
 Chandler Thompson, 12/7
 */
+// JavaDoc comments were written with the help of Claude
 import java.awt.BorderLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -17,6 +18,9 @@ import javax.swing.JPanel;
  */
 public class ChessWindow extends JFrame {
 
+    /**
+     * Build the game window. This asks both players to log in, then shows the board and the side panel and connects the side panel buttons to the board.
+     */
     public ChessWindow() {
         super("Fake Chess.com");
         setSize(1050, 800);

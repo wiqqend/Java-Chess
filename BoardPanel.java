@@ -7,6 +7,7 @@ Naphtali Rutzky, 12/7
 Eva Pathak, 12/7
 Chandler Thompson, 12/7
 */
+// JavaDoc comments were written with the help of Claude
 // All of this code was made with the help of Claude as we havent learned javax.swing
 
 import java.awt.*;
@@ -41,11 +42,19 @@ public class BoardPanel extends JPanel {
 
     private boolean gameOver = false;
 
+    /**
+     * Set what happens after a move is made, for example refreshing the side panel.
+     *
+     * @param onMove the code to run after each move
+     */
     public void setOnMove(Runnable onMove){
         this.onMove = onMove;
     }
 
     // constructor creating Mouse listener made with the help of Claude
+    /**
+     * Create the board panel and listen for mouse clicks.
+     */
     public BoardPanel() {
         addMouseListener(new MouseAdapter() {
             @Override
@@ -56,12 +65,21 @@ public class BoardPanel extends JPanel {
     }
 
     // Following methods made through the advice and assitance of Claude
+    /**
+     * Select the piece on a square and load its moves, so they can be shown.
+     *
+     * @param row the row of the piece
+     * @param col the column of the piece
+     */
     private void select(int row, int col){
         selectedRow = row;
         selectedCol = col;
         legalMoves = board.getPieceAt(row, col).getMoves(board, row, col, false);
     }
 
+    /**
+     * Clear the selected piece and its moves.
+     */
     private void clearSelection(){
         selectedRow = -1;
         selectedCol = -1;
@@ -70,6 +88,11 @@ public class BoardPanel extends JPanel {
 
 
     // Made with Claude
+    /**
+     * Ask the player which piece a pawn should become.
+     *
+     * @return 'Q', 'R', 'B' or 'N', or a space if the dialog was closed
+     */
     private char askPromotion(){
         String[] names = {"Queen", "Rook", "Bishop", "Knight"};
         char[] codes = {'Q', 'R', 'B', 'N'};
@@ -87,6 +110,9 @@ public class BoardPanel extends JPanel {
 
 
     // sets up win screen made with Claude
+/**
+ * Check for checkmate or stalemate after a move. If the game is over, this records the result in the stats file and shows the result screen.
+ */
 private void checkGameOver(){
     if(board.isCheckmate()){
         // the side to move is mated, so the side that just moved wins
@@ -104,6 +130,11 @@ private void checkGameOver(){
 }
 
 // the given side ('w' or 'b') resigns, even out of turn
+/**
+ * Make one side resign. This can be done at any time, even out of turn. After the player confirms, the other player wins and the result is saved and shown.
+ *
+ * @param color 'w' if white resigns, 'b' if black resigns
+ */
 public void resign(char color){
     if(gameOver){
         return;
@@ -126,6 +157,9 @@ public void resign(char color){
     repaint();
 }
 
+/**
+ * Offer a draw. A dialog asks if both players agree. If they do, the game ends in a draw and the result is saved and shown.
+ */
 public void offerDraw(){
     if(gameOver){
         return;
@@ -144,6 +178,12 @@ public void offerDraw(){
 }
 
 // the win screen, shows the result and both players' updated stats
+/**
+ * Show the game over screen with the result and both players' updated stats.
+ *
+ * @param headline the first line of the message, such as who won
+ * @param saved false if the stats file could not be saved, which adds a warning
+ */
 private void showResult(String headline, boolean saved){
     String message = headline + "\n\n" + statsLine(whiteRecord) + "\n" + statsLine(blackRecord);
     if(!saved){
@@ -152,11 +192,20 @@ private void showResult(String headline, boolean saved){
     JOptionPane.showMessageDialog(this, message, "Game Over", JOptionPane.INFORMATION_MESSAGE);
 }
 
+/**
+ * Make one line of text with a player's name, wins, games and win rate.
+ *
+ * @param r the player's record
+ * @return the text for the line
+ */
 private String statsLine(Record r){
     return String.format("%s: %d wins, %d games, %.1f%% win rate",
         r.getName(), r.getWins(), r.getGames(), r.getWinRate());
 }
 
+/**
+ * Start a new game with the same players. This makes a fresh board, clears the selection and refreshes the side panel.
+ */
 public void newGame(){
     board = new Board();
     gameOver = false;
@@ -168,6 +217,13 @@ public void newGame(){
 
 
     // confirm that a square is one of the selected pieces possible destinations
+    /**
+     * Check if a square is one of the selected piece's destinations.
+     *
+     * @param row the row of the square
+     * @param col the column of the square
+     * @return true if the selected piece can move there
+     */
     private boolean isLegalMove(int row, int col){
         for(int[] move : legalMoves){
             if(move[0] == row && move[1] == col){
@@ -178,6 +234,12 @@ public void newGame(){
     }
 
     // Handles the user mouse click
+    /**
+     * Handle a mouse click on the board. A click can select a piece, change the selection, or move the selected piece. It asks for a promotion piece when needed and checks for game over after a move. Nothing happens once the game is over.
+     *
+     * @param x the x position of the click in pixels
+     * @param y the y position of the click in pixels
+     */
     private void handleClick(int x, int y){
         if (gameOver){
             return;
@@ -239,6 +301,11 @@ public void newGame(){
     }
     
     // the syntax for paintComponent and different Graphics methods were provided by Claude
+    /**
+     * Draw the board, the selection, the move hints and the pieces.
+     *
+     * @param g the graphics object to draw with
+     */
     @Override
     protected void paintComponent(Graphics g){
         super.paintComponent(g);
@@ -294,6 +361,13 @@ public void newGame(){
         }
     }
 
+    /**
+     * Give the panel the stats file handler and the two players.
+     *
+     * @param stats the stats file handler
+     * @param whiteRecord the record of the white player
+     * @param blackRecord the record of the black player
+     */
     public void setStats(UserStats stats, Record whiteRecord, Record blackRecord){
         this.stats = stats;
         this.whiteRecord = whiteRecord;
@@ -303,9 +377,17 @@ public void newGame(){
 // Dialog code written with the help of Claude as we have not learned javax.swing
 
 // returns the names for the temporary label
+/**
+ * Get a line of text with both player names.
+ *
+ * @return the text, like White: name     Black: name
+ */
 public String getPlayersText() {
     return "White: " + whiteRecord.getName() + "     Black: " + blackRecord.getName();
 }
+/**
+ * Show a dialog where both usernames can be typed over. Each name is checked, and a new name can be created. The players are only replaced if every name is valid. Cancelling or an invalid name changes nothing.
+ */
 public void changePlayers() {
     // text fields start with the current ids, so the user can type over them
     JTextField whiteField = new JTextField(whiteRecord.getId(), 15);

@@ -7,6 +7,7 @@ Naphtali Rutzky, 12/7
 Eva Pathak, 12/7
 Chandler Thompson, 12/7
 */
+// JavaDoc comments were written with the help of Claude
 public class Record{
         private final String id;
         private final String name;
@@ -50,15 +51,31 @@ public class Record{
         public int getGames(){
             return games;
         }
+        /**
+         * Add one to the number of games played.
+         */
         public void addGame(){
             games++;
         }
+        /**
+         * Add one to the number of wins.
+         */
         public void addWin(){
             wins++;
         }
+        /**
+         * Set the number of wins.
+         *
+         * @param wins the new number of wins
+         */
         public void setWins(int wins){
             this.wins = wins;
         }
+        /**
+         * Set the number of games played.
+         *
+         * @param games the new number of games
+         */
         public void setGames(int games){
             this.games = games;
         }
@@ -74,6 +91,11 @@ public class Record{
                 return 100.0 * wins / games;
             }
         }
+        /**
+         * Turn the record into one line of the stats file.
+         *
+         * @return the text in the form id,name,wins,games,winrate%
+         */
         @Override
         public String toString(){
             return id + "," + name + "," + wins + "," + games + "," + getWinRate() + "%";

@@ -7,18 +7,38 @@ Naphtali Rutzky, 12/7
 Eva Pathak, 12/7
 Chandler Thompson, 12/7
 */
+// JavaDoc comments were written with the help of Claude
 import java.util.ArrayList;
 import java.util.List;
 public class King extends Piece{
+    /**
+     * Create a new king.
+     *
+     * @param color the color of the piece, 'w' or 'b'
+     */
     public King(char color) { 
         super(color); 
     }
+    /**
+     * Get the type letter of this piece.
+     *
+     * @return 'K' for a king
+     */
     @Override 
     public char getType() {
         return 'K';
     }
 
 
+    /**
+     * Get every square the king can move to, including castling. Castling is only offered when the king and rook have not moved, the squares between them are empty, the king is not in check and the king does not cross an attacked square. Squares that are attacked are removed from the normal moves.
+     *
+     * @param board the current board
+     * @param row the row of this piece
+     * @param col the column of this piece
+     * @param ignoreChecks true to skip every safety check, which is used when testing which squares are attacked so it does not loop forever
+     * @return a list of destinations, each one as {row, col}
+     */
     @Override
     public List<int[]> getMoves(Board board, int row, int col, boolean ignoreChecks) {
         List<int[]> moves = new ArrayList<>(); // for King alone I will use ignorePin to be ignoreChecks instead.
@@ -73,6 +93,16 @@ public class King extends Piece{
         }
         return false;
     }
+    /**
+     * A king can never be pinned.
+     *
+     * @param row the row of the king
+     * @param col the column of the king
+     * @param kPos the position of the king, as {row, col}
+     * @param dir the direction of the move, as {rowChange, colChange}
+     * @param board the current board
+     * @return always false
+     */
     @Override
     public boolean isPinned (int row, int col, int[] kPos, int[] dir, Board board) {
         return false;

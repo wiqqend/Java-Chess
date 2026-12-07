@@ -7,6 +7,7 @@ Naphtali Rutzky, 12/7
 Eva Pathak, 12/7
 Chandler Thompson, 12/7
 */
+// JavaDoc comments were written with the help of Claude
 import java.util.List;
 
 /**
@@ -82,7 +83,7 @@ public abstract class Piece implements Comparable<Piece>{
 
     /**
      * get point values of pieces and return them
-     * @return
+     * @return 1 for a pawn, 3 for a knight or bishop, 5 for a rook, 9 for a queen and 0 for a king
      */
     public int getValue() {
         return switch (getType()){
@@ -103,6 +104,12 @@ public abstract class Piece implements Comparable<Piece>{
     }
 
     // compareTo Override for sorting the pieces within the capure row of the sidebar
+    /**
+     * Compare two pieces by point value, then by type letter. This is used to sort the captured pieces in the sidebar.
+     *
+     * @param other the piece to compare with
+     * @return a negative number, zero or a positive number if this piece sorts before, equal to or after the other piece
+     */
     @Override
     public int compareTo(Piece other){
         int byValue = Integer.compare(getValue(), other.getValue());

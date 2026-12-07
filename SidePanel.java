@@ -7,6 +7,7 @@ Naphtali Rutzky, 12/7
 Eva Pathak, 12/7
 Chandler Thompson, 12/7
 */
+// JavaDoc comments were written with the help of Claude
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -36,6 +37,13 @@ public class SidePanel extends JPanel{
     private final JLabel whiteLeadLabel = new JLabel(" ");
 
     private final DefaultTableModel moveModel = new DefaultTableModel(new String[]{"#", "White", "Black"}, 0){
+        /**
+         * Move table cells cannot be edited.
+         *
+         * @param row the row of the cell
+         * @param col the column of the cell
+         * @return always false
+         */
         @Override
         public boolean isCellEditable(int row, int col){
             return false;
@@ -54,22 +62,45 @@ public class SidePanel extends JPanel{
     private Runnable onNewGame = () -> {};
     private Runnable onChangePlayers = () -> {};
 
+    /**
+     * Set what happens when a Resign button is clicked.
+     *
+     * @param onResign gets 'w' when white's button is clicked and 'b' when black's button is clicked
+     */
     public void setOnResign(Consumer<Character> onResign){
         this.onResign = onResign;
     }
 
+    /**
+     * Set what happens when the Draw button is clicked.
+     *
+     * @param onDraw the code to run
+     */
     public void setOnDraw(Runnable onDraw){
         this.onDraw = onDraw;
     }
 
+    /**
+     * Set what happens when the New Game button is clicked.
+     *
+     * @param onNewGame the code to run
+     */
     public void setOnNewGame(Runnable onNewGame){
         this.onNewGame = onNewGame;
     }
 
+    /**
+     * Set what happens when the Players button is clicked.
+     *
+     * @param onChangePlayers the code to run
+     */
     public void setOnChangePlayers(Runnable onChangePlayers){
         this.onChangePlayers = onChangePlayers;
     }
 
+    /**
+     * Build the side panel. It has the capture rows, a Resign button for each side, the Draw, New Game and Players buttons, and the move table.
+     */
     public SidePanel(){
         setLayout(new BorderLayout(0, 8));
         setPreferredSize(new Dimension(240, 0));
@@ -126,6 +157,12 @@ public class SidePanel extends JPanel{
         add(scroll, BorderLayout.CENTER);
         add(bottomArea, BorderLayout.SOUTH);
     }
+    /**
+     * Make a small button with the style used by every button in the panel.
+     *
+     * @param text the label of the button
+     * @return the new button
+     */
     private JButton makeButton(String text){
         JButton button = new JButton(text);
         button.setFont(new Font("SansSerif", Font.BOLD, 11));
@@ -136,6 +173,17 @@ public class SidePanel extends JPanel{
 
     // draws each cell of the move table made with the help of Claude
     private class MoveCellRenderer extends DefaultTableCellRenderer{
+        /**
+         * Style one cell of the move table. Column 0 holds the move number, the other columns hold moves, and the newest move is highlighted.
+         *
+         * @param table the move table
+         * @param value the value of the cell
+         * @param isSelected not used, cells are never selected
+         * @param hasFocus not used
+         * @param row the row of the cell
+         * @param col the column of the cell
+         * @return the component that draws the cell
+         */
         @Override
         public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int col){
             super.getTableCellRendererComponent(table, value, false, false, row, col);
@@ -167,6 +215,12 @@ public class SidePanel extends JPanel{
 
  
     // swaps the piece letter for a chess piece symbol
+    /**
+     * Swap the piece letter at the start of a move for a chess symbol. Pawn moves have no letter, so they are returned as they are.
+     *
+     * @param move the move text, like Nf3
+     * @return the move text with a symbol in place of the letter
+     */
     private String figurine(String move){
         if(move.isEmpty() || board == null || "KQRBN".indexOf(move.charAt(0)) == -1){
             return move; // pawn moves like e4 have no piece letter
@@ -176,6 +230,14 @@ public class SidePanel extends JPanel{
     }
 
     // builds the capture row
+    /**
+     * Build the row that shows a player's name, captured pieces and point lead.
+     *
+     * @param name the name shown for the row, like Black or White
+     * @param captures the label that shows the captured pieces
+     * @param lead the label that shows the point lead
+     * @return the finished row
+     */
     private JPanel buildCaptureRow(String name, JLabel captures, JLabel lead){
         JPanel row = new JPanel(new BorderLayout(6, 0));
         row.setOpaque(false);
@@ -202,6 +264,11 @@ public class SidePanel extends JPanel{
     }
 
     // rebuild the board state made with the help of Claude
+    /**
+     * Update the whole panel from the board. This redraws the captured pieces, the point lead and the move list.
+     *
+     * @param board the current board
+     */
     public void refresh(Board board){
         this.board = board;
 
@@ -219,6 +286,12 @@ public class SidePanel extends JPanel{
     }
 
     // function to tally points
+    /**
+     * Add up the point values of a list of pieces.
+     *
+     * @param captured the pieces to add up
+     * @return the total points
+     */
     private int points(List<Piece> captured){
         int total = 0;
         for(Piece piece : captured){
@@ -228,6 +301,13 @@ public class SidePanel extends JPanel{
     }
 
     // conversion function made with the help of Claude
+    /**
+     * Turn a list of captured pieces into a string of symbols, with the highest value pieces first.
+     *
+     * @param captured the captured pieces
+     * @param board the board, used to look up the symbols
+     * @return the string of symbols
+     */
     private String piecesToString(List<Piece> captured, Board board){
         List<Piece> sorted = new ArrayList<>(captured);
         // Piece implements Comparable, so this uses Piece.compareTo (lowest value first); reverseOrder flips it to highest first
@@ -242,6 +322,11 @@ public class SidePanel extends JPanel{
     }
 
     // function to refresh the move tracker made with the help of Claude
+    /**
+     * Rebuild the move table from the move history and highlight the newest move.
+     *
+     * @param history the moves in the order they were played
+     */
     private void refreshMoves(List<String> history){
         moveModel.setRowCount(0);
 
