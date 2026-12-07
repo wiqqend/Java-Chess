@@ -1,0 +1,18 @@
+JAVA FakeChess Algorithm Document:
+
+1. Purpose:
+This is a two-player chess game that allows users to move chess pieces through calculated moves and checks. 
+The program keeps a dedicated file for the user statistics that includes the usernames and winnings.
+
+2. Main Program Flow:
+The game starts with asking the players and their usernames before the game starts. The board starts to load 
+and displays an 8x8 chess board with white and black chess pieces. The game displays the usernames and the board will ask the players to make a move, validate the move
+and then move the chess piece the user instructed the board to do. The board continues until there is a checkmate or stalemate. 
+
+3. Input/Output:
+There is no input other than usernames and the output is the board showing up on the user's screen. The pawn moves one to two spaces at a time and can capture other chess pieces 
+when they are crossed from each other. The Knight captures in a L-shaped path and can jump over other chess pieces. The Bishop can move vertically 4 ways and can capture any piece
+in their way. The Rook can capture horizontal and vertical directions. The Queen can move everywhere and includes captures of the Bishop and Rook. King can check horizontally, vertically,
+and diagonally but only 1 space.
+
+4. 
