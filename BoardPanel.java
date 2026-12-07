@@ -217,8 +217,8 @@ public void changePlayers() {
             "Error", JOptionPane.ERROR_MESSAGE);
         return;
     }
-    Record newWhite = null;
-    Record newBlack = null;
+    Record newWhite;
+    Record newBlack;
     // keep the current record if the name did not change
     try{
     newWhite = whiteId.equalsIgnoreCase(whiteRecord.getId())
