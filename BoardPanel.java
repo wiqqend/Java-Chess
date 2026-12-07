@@ -27,6 +27,13 @@ public class BoardPanel extends JPanel {
 
     public Board board = new Board();
 
+    // runnable made with Claude
+    private Runnable onMove = () -> {};
+
+    public void setOnMove(Runnable onMove){
+        this.onMove = onMove;
+    }
+
     // constructor creating Mouse listener made with the help of Claude
     public BoardPanel() {
         addMouseListener(new MouseAdapter() {
@@ -60,7 +67,7 @@ public class BoardPanel extends JPanel {
         return false;
     }
 
-
+    // Handles the user mouse click
     private void handleClick(int x, int y){
         int squareSize = Math.min(getWidth(), getHeight()) / 8;
         
@@ -97,7 +104,9 @@ public class BoardPanel extends JPanel {
                 int fromCol = selectedCol;
                 clearSelection();
                 
-                board.makeMove(fromRow, fromCol, row, col, ' ', false);
+                if(board.makeMove(fromRow, fromCol, row, col, ' ', false)){
+                    onMove.run();
+                }
             }
         }
         repaint();
