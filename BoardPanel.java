@@ -57,6 +57,25 @@ public class BoardPanel extends JPanel {
         legalMoves = new ArrayList<>();
     }
 
+
+    // Made with Claude
+    private char askPromotion(){
+        String[] names = {"Queen", "Rook", "Bishop", "Knight"};
+        char[] codes = {'Q', 'R', 'B', 'N'};
+
+        int choice = JOptionPane.showOptionDialog(
+            this, "Promote your pawn to:", "Pawn Promotion",
+            JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE,
+            null, names, names[0]);
+
+        if(choice < 0){
+            return ' ';
+        }
+        return codes[choice];
+    }
+
+
+
     // confirm that a square is one of the selected pieces possible destinations
     private boolean isLegalMove(int row, int col){
         for(int[] move : legalMoves){
@@ -102,9 +121,20 @@ public class BoardPanel extends JPanel {
             }else{
                 int fromRow = selectedRow;
                 int fromCol = selectedCol;
+
+                char promotion = ' ';
+                boolean isPromotion = isLegalMove(row, col) && selected instanceof Pawn && (row == 0 || row == 7);
+
+                if(isPromotion){
+                    promotion = askPromotion();
+                    if(promotion == ' '){
+                        return;
+                    }
+                }
+
                 clearSelection();
                 
-                if(board.makeMove(fromRow, fromCol, row, col, ' ', false)){
+                if(board.makeMove(fromRow, fromCol, row, col, promotion, false)){
                     onMove.run();
                 }
             }
