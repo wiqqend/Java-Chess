@@ -5,6 +5,7 @@ import java.awt.BorderLayout;
 
 // Makes the game window
 import javax.swing.JLabel;
+import javax.swing.JPanel;
 /**
  * The game window
  */
@@ -38,12 +39,13 @@ public class ChessWindow extends JFrame {
         JLabel nameLabel = new JLabel(boardPanel.getPlayersText());
         add(nameLabel, BorderLayout.NORTH);
 
-        // TEMPORARY test button, delete when the sidebar exists
-        JButton testButton = new JButton("Change Players");
-        testButton.addActionListener(e -> {
+         // connect the sidebar buttons to the board
+        sidePanel.setOnResign(color -> boardPanel.resign(color));
+        sidePanel.setOnDraw(() -> boardPanel.offerDraw());
+        sidePanel.setOnNewGame(() -> boardPanel.newGame());
+        sidePanel.setOnChangePlayers(() -> {
             boardPanel.changePlayers();
             nameLabel.setText(boardPanel.getPlayersText()); // refresh the names
         });
-        add(testButton, BorderLayout.SOUTH);
     }
 }
