@@ -208,16 +208,21 @@ public void changePlayers() {
             "Error", JOptionPane.ERROR_MESSAGE);
         return;
     }
-
+    Record newWhite = null;
+    Record newBlack = null;
     // keep the current record if the name did not change
-    Record newWhite = whiteId.equalsIgnoreCase(whiteRecord.getId())
+    try{
+    newWhite = whiteId.equalsIgnoreCase(whiteRecord.getId())
         ? whiteRecord : PlayerLogin.resolvePlayer(this, stats, whiteId, null);
     if (newWhite == null) return;
 
-    Record newBlack = blackId.equalsIgnoreCase(blackRecord.getId())
+    newBlack = blackId.equalsIgnoreCase(blackRecord.getId())
         ? blackRecord : PlayerLogin.resolvePlayer(this, stats, blackId, newWhite);
     if (newBlack == null) return;
-
+    } catch (InvalidPlayerInput e) {
+        JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        return;
+    }
     // only replace the players once both names pass
     whiteRecord = newWhite;
     blackRecord = newBlack;

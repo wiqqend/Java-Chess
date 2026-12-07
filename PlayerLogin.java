@@ -56,18 +56,15 @@ public class PlayerLogin {
     }
 
     // Validates one name, then loads or creates its record
-public static Record resolvePlayer(Component parent, UserStats stats, String id, Record other) {
+    // claude used to debug an error relaing to custom exceptions (forgot the method signature needs to say throws (error)), and relearn custom exceptions since I forgot how to do that
+public static Record resolvePlayer(Component parent, UserStats stats, String id, Record other) throws InvalidPlayerInput {
     id = id.trim();
     if (id.isEmpty() || id.contains(",")) {
-        JOptionPane.showMessageDialog(parent, "The username cannot be empty or contain commas.",
-            "Error", JOptionPane.ERROR_MESSAGE);
-        return null;
-    }
-    if (other != null && other.getId().equalsIgnoreCase(id)) {
-        JOptionPane.showMessageDialog(parent, "That user is already playing the other color.",
-            "Error", JOptionPane.ERROR_MESSAGE);
-        return null;
-    }
+    throw new InvalidPlayerInput("The username cannot be empty or contain commas.");
+}
+if (other != null && other.getId().equalsIgnoreCase(id)) {
+    throw new InvalidPlayerInput("That user is already playing the other color.");
+}
     Record found = stats.find(id);
     if (found != null) {
         return found;
