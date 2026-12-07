@@ -22,28 +22,178 @@ _+create(color: char, type: char): Piece
 
 
 <interface> ChessBackend
-------
-getPieceAt(row: int, col: int): String
-hasLegalMoves(color: char): boolean
-makeMove(fromrow: int, fromCol: int, toRow: int, toCol: int, promotion: char): boolean
-isWhiteTurn(): boolean
-isCheck(): boolean
-isCheckmate(): boolean
-isStalemate(): boolean
-newGame(): void
-undo(): boolean
-getMoveHistory(): List<String>
-getCapturedPieces(byWhite: boolean): List<String>
+--------------------------------
++getPieceAt(row: int, col: int): Piece
++hasLegalMoves(color: char): boolean
++makeMove(fromRow: int, fromCol: int,
+         toRow: int, toCol: int, promotion: char): boolean
++isWhiteTurn(): boolean
++isCheck(): boolean
++isCheckmate(): boolean
++isStalemate(): boolean
++undo(): boolean
++getMoveHistory(): List<String>
++getCapturedPieces(byWhite: boolean): List<Piece>
 
 
 Board implements ChessBackend
-------
--whiteCaptures: String[]
--blackCaptures: String[]
+--------------------------------
+-whiteCaptures: ArrayList<Piece>
+-blackCaptures: ArrayList<Piece>
+-moves: ArrayList<String>
+-whiteCastled: boolean
+-blackCastled: boolean
++enPassantTarget: int[]
++turns: int
 -notation: String[][]
 -piecesOnBoard: Piece[][]
+--------------------------------
++Board()
++Board(pOnBoard: Piece[][])
++copy(): Board
++getPieceUnicode(piece: String): String
++setEnPassantTarget(row: int, col: int): void
++clearEnPassantTarget(): void
++isEnPassantTarget(row: int, col: int): boolean
+
+Record 
+-------
+-id: String
+-name: String
+-wins: int
+-games: int
 ------
-+getPieceUnicode(piece: Piece): String
++Record(id: String, name: String)
++getId(): String
++getName(): String
++getWins(): int
++getGames(): int
++addGame(): void
++addWin(): void
++setWins(wins: int): void
++setGames(games: int): void
++getWinRate(): double
++toString(): String
 
+BoardPanel extends JPanel
+--------------------------------
+-LIGHT: Color
+-DARK: Color
+-SELECTED_HIGHLIGHT: Color
+-MOVE_HINT: Color
+-stats: UserStats
+-whiteRecord: Record
+-blackRecord: Record
+-selectedRow: int
+-selectedCol: int
+-legalMoves: List<int[]>
++board: Board
+--------------------------------
++BoardPanel()
+-select(row: int, col: int): void
+-clearSelection(): void
+-isLegalMove(row: int, col: int): boolean
+-handleClick(x: int, y: int): void
++paintComponent(g: Graphics): void
++setStats(stats: UserStats, whiteRecord: Record,
+          blackRecord: Record): void
++getPlayersText(): String
++changePlayers(): void
 
-GUI stuff
+ChessWindow extends JFrame
+--------------------------------
+--------------------------------
++ChessWindow()
+
+ChessGUI extends JFrame
+--------------------------------
+--------------------------------
++main(args: String[]): void
+
+Piece (abstract)
+--------------------------------
+#NESW: int[][]
+#DIAG: int[][]
+#color: char
+#hasMoved: boolean
+--------------------------------
+#Piece(color: char)
++create(color: char, type: char): Piece
++getColor(): char
++isWhite(): boolean
++hasMoved(): boolean
++setMoved(moved: boolean): void
+*+getType(): char
++getCode(): String
+*+getMoves(board: Board, row: int, col: int,
+           ignorePin: boolean): List<int[]>
++copy(): Piece
+#addMoves(board: Board, row: int, col: int,
+          directions: int[][], slide: boolean,
+          moves: List<int[]>, ignorePin: boolean): void
+*+isPinned(row: int, col: int, kPos: int[],
+           dir: int[], board: Board): boolean
++canBePinned(row: int, col: int, kPos: int[],
+             board: Board): boolean
+
+-------------------------------
+THE SIX SUBCLASSES EXTENDED FROM PIECE PARENT CLASS
+-------------------------------
+Pawn extends Piece
++Pawn(color: char)
++getType(): char
++getMoves(board, row, col, ignorePin): List<int[]>
++isPinned(...): boolean
+
+Knight extends Piece
++Knight(color: char)
++getType(): char
++getMoves(board, row, col, ignorePin): List<int[]>
++isPinned(...): boolean
+
+Bishop extends Piece
++Bishop(color: char)
++getType(): char
++getMoves(board, row, col, ignorePin): List<int[]>
++isPinned(...): boolean
+
+Rook extends Piece
++Rook(color: char)
++getType(): char
++getMoves(board, row, col, ignorePin): List<int[]>
++isPinned(...): boolean
+
+Queen extends Piece
++Queen(color: char)
++getType(): char
++getMoves(board, row, col, ignorePin): List<int[]>
++isPinned(...): boolean
+
+King extends Piece
++King(color: char)
++getType(): char
++getMoves(board, row, col, ignorePin): List<int[]>
++isPinned(...): boolean
+_________________________________
+UserStats
+--------------------------------
+-fileName: String
+-records: List<Record>
+--------------------------------
++UserStats(fileName: String)
++find(id: String): Record
++create(id: String, name: String): Record
++recordWin(winner: Record, loser: Record): boolean
++recordDraw(p1: Record, p2: Record): boolean
++load(): void
++save(): boolean
+________________________________
+
+PlayerLogin
+--------------------------------
+--------------------------------
++askForPlayer(parent: Component, stats: UserStats,
+              color: String, other: Record): Record
++resolvePlayer(parent: Component, stats: UserStats,
+               id: String, other: Record): Record
+________________________________
