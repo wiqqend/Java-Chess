@@ -7,6 +7,7 @@ Naphtali Rutzky, 12/7
 Eva Pathak, 12/7
 Chandler Thompson, 12/7
 */
+// JavaDoc comments were written with the help of Claude
 import java.util.List;
 
 /**
@@ -33,6 +34,7 @@ public interface ChessBackend {
      * @param toRow End rank
      * @param toCol End file
      * @param promotion if the piece is a pawn, then what piece it promotes into
+     * @param isSimulation true if this move is only a test, so the turn does not change and no notation is made
      * @return success
      */
     boolean makeMove(int fromRow, int fromCol, int toRow, int toCol, char promotion, boolean isSimulation);

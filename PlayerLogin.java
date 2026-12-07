@@ -7,6 +7,7 @@ Naphtali Rutzky, 12/7
 Eva Pathak, 12/7
 Chandler Thompson, 12/7
 */
+// JavaDoc comments were written with the help of Claude
 import java.awt.Component;
 import javax.swing.JOptionPane;
 
@@ -66,6 +67,16 @@ public class PlayerLogin {
 
     // Validates one name, then loads or creates its record
     // claude used to debug an error relaing to custom exceptions (forgot the method signature needs to say throws (error)), and relearn custom exceptions since I forgot how to do that
+/**
+ * Check one username, then load the player or create a new one.
+ *
+ * @param parent the component the dialogs center on, or null to center on the screen
+ * @param stats the stats file handler
+ * @param id the username that was typed
+ * @param other the record of the other player, or null if there is none
+ * @return the record for the user, or null if the user chose not to create a new one
+ * @throws InvalidPlayerInput if the name is empty, contains a comma or is already used by the other player
+ */
 public static Record resolvePlayer(Component parent, UserStats stats, String id, Record other) throws InvalidPlayerInput {
     id = id.trim();
     if (id.isEmpty() || id.contains(",")) {

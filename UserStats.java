@@ -7,6 +7,7 @@ Naphtali Rutzky, 12/7
 Eva Pathak, 12/7
 Chandler Thompson, 12/7
 */
+// JavaDoc comments were written with the help of Claude
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -115,7 +116,7 @@ public class UserStats{
     }
     /**
      * save the stats to a file!
-     * @return
+     * @return true if the file was written without errors
      */
     public boolean save(){
         try (PrintWriter out = new PrintWriter(new FileWriter(fileName))) {

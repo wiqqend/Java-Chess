@@ -7,7 +7,13 @@ Naphtali Rutzky, 12/7
 Eva Pathak, 12/7
 Chandler Thompson, 12/7
 */
+// JavaDoc comments were written with the help of Claude
 public class InvalidPlayerInput extends Exception {
+    /**
+     * Create the exception.
+     *
+     * @param message the text shown to the user, for example in an error dialog
+     */
     public InvalidPlayerInput(String message) {
         super(message);
     }

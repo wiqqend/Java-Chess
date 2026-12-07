@@ -7,6 +7,7 @@ Naphtali Rutzky, 12/7
 Eva Pathak, 12/7
 Chandler Thompson, 12/7
 */
+// JavaDoc comments were written with the help of Claude
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
@@ -14,6 +15,11 @@ import javax.swing.SwingUtilities;
  * Main class
  */
 public class ChessGUI extends JFrame {
+    /**
+     * Start the program. This opens the chess window on the Swing thread.
+     *
+     * @param args command line arguments, not used
+     */
     public static void main(String args[]){
         SwingUtilities.invokeLater(() -> {
             ChessWindow window = new ChessWindow();

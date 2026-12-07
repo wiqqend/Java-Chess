@@ -7,16 +7,36 @@ Naphtali Rutzky, 12/7
 Eva Pathak, 12/7
 Chandler Thompson, 12/7
 */
+// JavaDoc comments were written with the help of Claude
 import java.util.ArrayList;
 import java.util.List;
 public class Rook extends Piece {
+    /**
+     * Create a new rook.
+     *
+     * @param color the color of the piece, 'w' or 'b'
+     */
     public Rook(char color) {
         super(color);
     }
+    /**
+     * Get the type letter of this piece.
+     *
+     * @return 'R' for a rook
+     */
     @Override 
     public char getType() {
         return 'R';
     }
+    /**
+     * Get every square the rook can move to. A rook slides along rows and columns until it is blocked.
+     *
+     * @param board the current board
+     * @param row the row of this piece
+     * @param col the column of this piece
+     * @param ignorePin true to skip pin and check filtering, which is used when testing which squares are attacked
+     * @return a list of destinations, each one as {row, col}
+     */
     @Override 
     public List<int[]> getMoves(Board board, int row, int col, boolean ignorePin) {
         List<int[]> moves = new ArrayList<>();
@@ -24,6 +44,16 @@ public class Rook extends Piece {
         return moves;
     }
 
+    /**
+     * Check if the rook is pinned to its king in a way that stops it from moving in the given direction.
+     *
+     * @param row the row of this piece
+     * @param col the column of this piece
+     * @param kPos the position of the king of the same color, as {row, col}
+     * @param dir the direction the piece wants to move in, as {rowChange, colChange}
+     * @param board the current board
+     * @return true if moving in that direction would expose the king to attack
+     */
     @Override
     public boolean isPinned (int row, int col, int[] kPos, int[] dir, Board board) {
         if (canBePinned(row, col, kPos, board)) {
