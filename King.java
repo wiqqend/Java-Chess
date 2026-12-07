@@ -15,6 +15,7 @@ public class King extends Piece{
         List<int[]> moves = new ArrayList<>(); // for King alone I will use ignorePin to be ignoreChecks instead.
         addMoves(board, row, col, NESW, false, moves, ignoreChecks);
         addMoves(board, row, col, DIAG, false, moves, ignoreChecks);
+        // claude used to help debug an error regarding a missing ! which was causing the king to be able to castle out of check, but it was actually a different error that was causing the issue. The ! is still needed though.
         if(!hasMoved() && (ignoreChecks || !isTargetted(row, col, board))) { // must neither have moved nor be in check
             if ((board.getPieceAt(row, 7) instanceof Rook) && !(board.getPieceAt(row,7).hasMoved() )) { // short
                 if(board.getPieceAt(row, 5) == null && board.getPieceAt(row, 6) == null) {
